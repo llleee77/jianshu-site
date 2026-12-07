@@ -1,0 +1,135 @@
+/* ============================================================
+ * 文件：js/index.js 首页脚本
+ * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * JS 效果：1.轮播图 2.Tab 选项卡 3.滚动监听返回顶部 4.canvas 粒子 5.分页
+ * ============================================================ */
+'use strict';
+
+/* ---------- 轮播图（自动播放 + 指示点切换） ---------- */
+const banner = document.getElementById('wanBannerList');
+const dots = document.getElementById('wanBannerDots').children;
+let cur = 0;
+const total = banner.children.length;
+function goSlide(n) {
+  cur = (n + total) % total;
+  banner.style.transform = `translateX(-${cur * 100}%)`;
+  for (const d of dots) d.classList.remove('wan_on');
+  dots[cur].classList.add('wan_on');
+}
+let timer = setInterval(() => goSlide(cur + 1), 3000);
+for (let i = 0; i < dots.length; i++) {
+  dots[i].addEventListener('click', () => { clearInterval(timer); goSlide(i); timer = setInterval(() => goSlide(cur + 1), 3000); });
+}
+/* 触摸滑动切页 */
+let startX = 0;
+banner.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; clearInterval(timer); });
+banner.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - startX;
+  if (Math.abs(dx) > 40) goSlide(cur + (dx < 0 ? 1 : -1));
+  timer = setInterval(() => goSlide(cur + 1), 3000);
+});
+
+/* ---------- canvas 粒子背景（动画：canvas + requestAnimationFrame） ---------- */
+const cv = document.getElementById('wanParticle');
+const ctx = cv.getContext('2d');
+function fitCanvas() {
+  cv.width = cv.offsetWidth;
+  cv.height = cv.offsetHeight;
+}
+fitCanvas();
+window.addEventListener('resize', fitCanvas);
+const particles = Array.from({ length: 36 }, () => ({
+  x: Math.random() * cv.width, y: Math.random() * cv.height,
+  vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6,
+  r: 1 + Math.random() * 1.8
+}));
+function frame() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  for (const p of particles) {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > cv.width) p.vx *= -1;
+    if (p.y < 0 || p.y > cv.height) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.fill();
+  }
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const a = particles[i], b = particles[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 70) {
+        ctx.strokeStyle = `rgba(255,255,255,${0.35 * (1 - d / 70)})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+
+/* ---------- 频道 Tab（点击切换分类并加载列表） ---------- */
+const channel = document.getElementById('wanChannel');
+let currentCid = 0;
+let currentPage = 1;
+
+async function loadCategories() {
+  const r = await wanAPI.get('/api/category/list');
+  if (r.code !== 0) return;
+  for (const c of r.data) {
+    const s = document.createElement('span');
+    s.textContent = c.name;
+    s.dataset.cid = c.id;
+    channel.appendChild(s);
+  }
+  bindChannel();
+}
+function bindChannel() {
+  channel.addEventListener('click', (e) => {
+    if (e.target.tagName !== 'SPAN') return;
+    for (const s of channel.children) s.classList.remove('wan_on');
+    e.target.classList.add('wan_on');
+    currentCid = Number(e.target.dataset.cid) || 0;
+    currentPage = 1;
+    loadArticles();
+  });
+}
+
+/* ---------- 文章列表渲染 + 分页 ---------- */
+const listBox = document.getElementById('wanArticleList');
+const pager = document.getElementById('wanPager');
+async function loadArticles() {
+  const r = await wanAPI.get(`/api/article/list?page=${currentPage}&size=4${currentCid ? '&cid=' + currentCid : ''}`);
+  if (r.code !== 0) return;
+  const { total, list } = r.data;
+  listBox.innerHTML = list.map(wanCardHTML).join('') || '<div class="wan_card" style="text-align:center;color:#999;">该分类下暂无文章</div>';
+  renderPager(total);
+}
+function renderPager(total) {
+  const pages = Math.ceil(total / 4);
+  let html = `<button ${currentPage === 1 ? 'disabled' : ''} data-p="${currentPage - 1}">‹</button>`;
+  for (let i = 1; i <= pages; i++) {
+    html += `<button class="${i === currentPage ? 'wan_on' : ''}" data-p="${i}">${i}</button>`;
+  }
+  html += `<button ${currentPage === pages ? 'disabled' : ''} data-p="${currentPage + 1}">›</button>`;
+  pager.innerHTML = pages > 1 ? html : '';
+}
+pager.addEventListener('click', (e) => {
+  if (e.target.tagName !== 'BUTTON' || e.target.disabled) return;
+  currentPage = Number(e.target.dataset.p);
+  loadArticles();
+  document.querySelector('.wan_main').scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ---------- 滚动监听：返回顶部 ---------- */
+const backtop = document.getElementById('wanBacktop');
+window.addEventListener('scroll', () => {
+  backtop.classList.toggle('wan_show', window.scrollY > 300);
+});
+backtop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ---------- 初始化 ---------- */
+(async function init() {
+  await loadCategories();
+  await loadArticles();
+})();

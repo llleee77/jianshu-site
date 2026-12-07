@@ -1,0 +1,78 @@
+/* ============================================================
+ * 文件：js/common.js 公共脚本
+ * 项目：简书移动端网站（三级项目）· 高级网页设计I
+ * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * 功能：fetch 封装、token 管理（登录态保持）、公共工具
+ * ============================================================ */
+'use strict';
+
+const wanAPI = {
+  /* 统一请求：自动携带 token，401 统一拦截 */
+  async request(url, options = {}) {
+    const token = localStorage.getItem('wan_token');
+    const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    const resp = await fetch(url, { ...options, headers });
+    const json = await resp.json();
+    // 统一拦截：未登录时清除本地登录态
+    if (json.code === 401) {
+      localStorage.removeItem('wan_token');
+      localStorage.removeItem('wan_user');
+    }
+    return json;
+  },
+  get(url) { return this.request(url); },
+  post(url, body) { return this.request(url, { method: 'POST', body: JSON.stringify(body) }); },
+  put(url, body) { return this.request(url, { method: 'PUT', body: JSON.stringify(body) }); },
+  del(url) { return this.request(url, { method: 'DELETE' }); }
+};
+
+const wanAuth = {
+  /* 登录态保持：token 与用户信息存 localStorage */
+  save(data) {
+    localStorage.setItem('wan_token', data.token);
+    localStorage.setItem('wan_user', JSON.stringify(data));
+  },
+  user() {
+    try { return JSON.parse(localStorage.getItem('wan_user') || 'null'); }
+    catch (e) { return null; }
+  },
+  token() { return localStorage.getItem('wan_token') || ''; },
+  logout() {
+    localStorage.removeItem('wan_token');
+    localStorage.removeItem('wan_user');
+  },
+  isAdmin() { const u = this.user(); return !!u && u.role === 'admin'; }
+};
+
+/* HTML 转义，防注入 */
+function wanEsc(str) {
+  return String(str || '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+/* 时间格式化（相对） */
+function wanTimeAgo(t) {
+  if (!t) return '';
+  const d = new Date(t.replace(' ', 'T'));
+  const diff = (Date.now() - d.getTime()) / 1000;
+  if (diff < 60) return '刚刚';
+  if (diff < 3600) return Math.floor(diff / 60) + ' 分钟前';
+  if (diff < 86400) return Math.floor(diff / 3600) + ' 小时前';
+  return t.slice(0, 10);
+}
+
+/* 渲染文章卡片公共片段 */
+function wanCardHTML(a) {
+  return `<a class="wan_card wan_hover_lift" href="detail.html?id=${a.id}">
+    <h3>${wanEsc(a.title)}</h3>
+    <p>${wanEsc(a.abstract)}</p>
+    <div class="wan_card_meta">
+      <span class="wan_meta_name">${wanEsc(a.author)}</span>
+      <span>${a.views} 阅读</span>
+      <span>${wanEsc(a.category || '')}</span>
+      <span>${wanTimeAgo(a.created_at)}</span>
+    </div>
+  </a>`;
+}
