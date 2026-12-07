@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：ai-assistant.html AI 阅读助手（LLM 调用功能页）
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  功能：调用后端 /api/ai/chat（DeepSeek 兼容接口）实现 AI 问答
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简书 - AI 阅读助手</title>
+  <link rel="stylesheet" href="css/wanchaoran.css">
+  <link rel="stylesheet" href="css/wan-iconfont.css">
+</head>
+<body>
+  <div class="wan_page">
+    <header class="wan_header">
+      <a class="wan_header_btn" href="index.html"><span class="wan_iconfont">&#xe605;</span></a>
+      <b style="font-size:16px; margin-left:6px;">AI 阅读助手</b>
+    </header>
+    <main class="wan_main">
+      <div class="wan_ai_chat">
+        <div class="wan_ai_list" id="wanAiList">
+          <div class="wan_ai_msg wan_ai_msg_bot">你好！我是简书 AI 阅读助手 🤖<br>可以问我关于文章的问题，比如"推荐一篇技术文章"、"勾股数组讲了什么"。</div>
+        </div>
+        <div class="wan_ai_inputrow">
+          <input class="wan_input" id="wanAiInput" placeholder="输入你的问题…">
+          <button class="wan_ai_send" id="wanAiSend">发送</button>
+        </div>
+      </div>
+    </main>
+    <footer class="wan_footer" style="padding-bottom:12px;">
+      <p>© 2026 24001011008 万超然 · 高级网页设计I 三级项目</p>
+    </footer>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/ai-assistant.js"></script>
+</body>
+</html>

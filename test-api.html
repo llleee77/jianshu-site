@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：test-api.html 接口测试演示（Apifox 风格展示真实请求与响应）
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  说明：页面加载时真实调用各接口并渲染响应 JSON（报告接口测试截图用）
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>接口测试</title>
+  <style>
+    body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: #f4f6f9; margin: 0; padding: 16px; }
+    h2 { font-size: 18px; margin: 0 0 4px; }
+    .sub { color: #8a97a5; font-size: 12px; margin-bottom: 14px; }
+    .case { background: #fff; border: 1px solid #e3e8ee; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+    .case-head { padding: 10px 14px; border-bottom: 1px solid #edf0f3; font-size: 13px; }
+    .method { display: inline-block; background: #e8f3ee; color: #1e8e5a; border-radius: 4px; padding: 2px 8px; font-weight: 700; font-size: 12px; }
+    .method.put { background: #fff6e8; color: #c07a00; }
+    .path { font-family: Consolas, monospace; color: #333; margin-left: 8px; }
+    .json { padding: 10px 14px; font-family: Consolas, monospace; font-size: 11px; color: #2b3a4a; white-space: pre-wrap; word-break: break-all; max-height: 190px; overflow: auto; background: #fafbfc; }
+  </style>
+</head>
+<body>
+  <h2>接口测试（真实请求与响应）</h2>
+  <div class="sub">万超然 24001011008 · 运行环境 http://localhost:3000 · 响应为页面加载时的真实返回</div>
+  <div id="cases"></div>
+  <script>
+    'use strict';
+    const CASES = [
+      { name: '文章分页列表', method: 'GET', path: '/api/article/list?page=1&size=2', url: '/api/article/list?page=1&size=2' },
+      { name: '文章详情（URL 传参）', method: 'GET', path: '/api/article/detail?id=1', url: '/api/article/detail?id=1' },
+      { name: '文章搜索', method: 'GET', path: '/api/article/search?kw=CSS', url: '/api/article/search?kw=CSS' },
+      { name: '分类列表', method: 'GET', path: '/api/category/list', url: '/api/category/list' },
+      { name: '未登录访问管理接口（401 拦截）', method: 'GET', path: '/api/admin/stat/overview', url: '/api/admin/stat/overview' },
+    ];
+    const box = document.getElementById('cases');
+    (async () => {
+      for (const c of CASES) {
+        const div = document.createElement('div');
+        div.className = 'case';
+        div.innerHTML = `<div class="case-head"><span class="method">${c.method}</span><span class="path">${c.path}</span></div>
+          <div class="json">请求中…</div>`;
+        box.appendChild(div);
+        const json = div.querySelector('.json');
+        try {
+          const resp = await fetch(c.url);
+          const j = await resp.json();
+          json.textContent = JSON.stringify(j, null, 2).slice(0, 900);
+        } catch (e) {
+          json.textContent = '请求失败：' + e.message;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

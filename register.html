@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：register.html 注册页
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  功能：正则表单校验、图形验证码、注册接口
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简书 - 注册</title>
+  <link rel="stylesheet" href="css/wanchaoran.css">
+  <link rel="stylesheet" href="css/wan-iconfont.css">
+</head>
+<body>
+  <div class="wan_page">
+    <header class="wan_header">
+      <a class="wan_header_btn" href="login.html"><span class="wan_iconfont">&#xe605;</span></a>
+      <b style="font-size:16px; margin-left:6px;">注册</b>
+    </header>
+    <main class="wan_main wan_main_plain">
+      <form class="wan_form" id="wanRegForm">
+        <h2>创建账号</h2>
+        <div class="wan_field">
+          <label>用户名（3-16 位字母数字下划线）</label>
+          <input class="wan_input" id="wanUsername" placeholder="例如 wanxiaoran">
+        </div>
+        <div class="wan_field">
+          <label>昵称</label>
+          <input class="wan_input" id="wanNickname" placeholder="展示在评论与个人中心的名称">
+        </div>
+        <div class="wan_field">
+          <label>密码（至少 6 位）</label>
+          <input class="wan_input" id="wanPassword" type="password" placeholder="包含字母和数字更安全">
+        </div>
+        <div class="wan_field">
+          <label>确认密码</label>
+          <input class="wan_input" id="wanPassword2" type="password" placeholder="再输入一次">
+        </div>
+        <div class="wan_field">
+          <label>图形验证码</label>
+          <div class="wan_captcha_row">
+            <input class="wan_input" id="wanCode" placeholder="输入右侧字符" maxlength="4">
+            <img class="wan_captcha_img" id="wanCaptcha" title="点击刷新" alt="验证码">
+          </div>
+        </div>
+        <div class="wan_form_error" id="wanError"></div>
+        <button class="wan_btn" type="submit">注 册</button>
+        <div class="wan_form_link">已有账号？<a href="login.html">直接登录</a></div>
+      </form>
+    </main>
+    <footer class="wan_footer">
+      <p>© 2026 24001011008 万超然 · 高级网页设计I 三级项目</p>
+    </footer>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：profile.html 个人中心（我的）
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  功能：登录态校验、用户信息展示、菜单、退出登录（本地存储）
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简书 - 个人中心</title>
+  <link rel="stylesheet" href="css/wanchaoran.css">
+  <link rel="stylesheet" href="css/wan-iconfont.css">
+</head>
+<body>
+  <div class="wan_page">
+    <main class="wan_main" style="padding-bottom:0;">
+      <div class="wan_profile_head">
+        <img class="wan_profile_avatar" id="wanAvatar" src="images/avatar-01.svg" alt="头像">
+        <div>
+          <div class="wan_profile_name" id="wanName">未登录</div>
+          <div class="wan_profile_sub" id="wanRole">登录后可使用全部功能</div>
+        </div>
+      </div>
+      <div class="wan_profile_stats" id="wanStats">
+        <div><b>-</b><span>文章</span></div>
+        <div><b>-</b><span>评论</span></div>
+        <div><b>-</b><span>用户</span></div>
+      </div>
+      <div class="wan_menu">
+        <a href="list.html">我的文章<span class="wan_menu_arrow">›</span></a>
+        <a href="ai-assistant.html">AI 阅读助手<span class="wan_menu_arrow">›</span></a>
+        <a href="search.html">搜索文章<span class="wan_menu_arrow">›</span></a>
+        <a href="admin/admin.html" id="wanAdminLink" style="display:none;">后台管理<span class="wan_menu_arrow">›</span></a>
+        <a href="about.html">关于项目<span class="wan_menu_arrow">›</span></a>
+        <a href="#" id="wanLogout" style="color:#e02020;justify-content:center;">退出登录</a>
+      </div>
+    </main>
+    <footer class="wan_footer">
+      <p>© 2026 24001011008 万超然 · 高级网页设计I 三级项目</p>
+    </footer>
+    <nav class="wan_tabbar">
+      <a href="index.html"><span class="wan_iconfont">&#xe601;</span><span>首页</span></a>
+      <a href="list.html"><span class="wan_iconfont">&#xe602;</span><span>文章</span></a>
+      <a href="ai-assistant.html"><span class="wan_iconfont">&#xe603;</span><span>AI</span></a>
+      <a href="profile.html" class="wan_on"><span class="wan_iconfont">&#xe604;</span><span>我的</span></a>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

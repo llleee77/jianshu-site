@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><body><div id="out">start</div><script>
+'use strict';
+const out = document.getElementById('out');
+(async () => {
+  try {
+    const urlToken = new URLSearchParams(location.search).get('token');
+    if (urlToken) localStorage.setItem('wan_token', urlToken);
+    const token = localStorage.getItem('wan_token');
+    out.textContent = 'token len: ' + (token || '').length;
+    const resp = await fetch('/api/admin/stat/overview', { headers: { Authorization: 'Bearer ' + token } });
+    out.textContent += ' | http: ' + resp.status;
+    const j = await resp.json();
+    out.textContent += ' | code: ' + j.code + ' | articles: ' + (j.data ? j.data.articles : j.message);
+  } catch (e) {
+    out.textContent += ' | ERROR: ' + e.message;
+  }
+})();
+</script></body></html>

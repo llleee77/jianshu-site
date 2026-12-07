@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：detail.html 内容/详情页（三级页）
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  功能：URL 传参取 id、详情加载、评论、相关推荐、AI 摘要
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简书 - 文章详情</title>
+  <link rel="stylesheet" href="css/wanchaoran.css">
+  <link rel="stylesheet" href="css/wan-iconfont.css">
+</head>
+<body>
+  <div class="wan_page">
+    <header class="wan_header">
+      <a class="wan_header_btn" href="list.html"><span class="wan_iconfont">&#xe605;</span></a>
+      <b style="font-size:16px; margin-left:6px;">文章详情</b>
+      <a class="wan_header_btn" href="ai-assistant.html" style="margin-left:auto;"><span class="wan_iconfont">&#xe600;</span></a>
+    </header>
+    <main class="wan_main wan_main_plain">
+      <div id="wanDetail">
+        <div class="wan_detail_head">
+          <h1 id="wanTitle">加载中…</h1>
+          <div class="wan_detail_info">
+            <img class="wan_detail_avatar" id="wanAvatar" src="images/avatar-01.svg" alt="头像">
+            <div>
+              <div id="wanAuthor" style="color:var(--wan-text)">作者</div>
+              <div><span id="wanTime"></span> · 阅读 <span id="wanViews"></span></div>
+            </div>
+            <span id="wanCategory" style="margin-left:auto;color:var(--wan-red);border:1px solid var(--wan-red);border-radius:10px;padding:2px 8px;font-size:11px;"></span>
+          </div>
+        </div>
+        <div class="wan_detail_content" id="wanContent"></div>
+        <div class="wan_section">
+          <h3>评论（<span id="wanCmtCount">0</span>）</h3>
+          <div id="wanComments"></div>
+          <div id="wanCmtForm"></div>
+        </div>
+        <div class="wan_section">
+          <h3>相关推荐</h3>
+          <div id="wanRelated"></div>
+        </div>
+        <div class="wan_section">
+          <h3>AI 摘要助手</h3>
+          <button class="wan_btn" id="wanAiBtn" style="letter-spacing:0;">生成本文 AI 摘要</button>
+          <div id="wanAiResult" style="font-size:14px;line-height:1.7;margin-top:10px;color:var(--wan-text2);"></div>
+        </div>
+      </div>
+    </main>
+    <footer class="wan_footer">
+      <p>© 2026 24001011008 万超然 · 高级网页设计I 三级项目</p>
+    </footer>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

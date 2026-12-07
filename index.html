@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：index.html 首页
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  功能：轮播图、频道 Tab、文章列表（接口渲染）、分页、canvas 粒子
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简书 - 首页</title>
+  <link rel="stylesheet" href="css/wanchaoran.css">
+  <link rel="stylesheet" href="css/wan-iconfont.css">
+</head>
+<body>
+  <div class="wan_page">
+    <!-- 页头 -->
+    <header class="wan_header">
+      <a class="wan_logo" href="index.html">简书</a>
+      <a class="wan_header_search" href="search.html">搜索感兴趣的内容</a>
+      <a class="wan_header_btn" href="ai-assistant.html"><span class="wan_iconfont">&#xe600;</span></a>
+    </header>
+    <!-- 顶部导航 -->
+    <nav class="wan_navtop">
+      <a href="index.html" class="wan_on">首页</a>
+      <a href="list.html">文章</a>
+      <a href="profile.html">我的</a>
+      <a href="about.html">关于</a>
+      <a href="ai-assistant.html">AI 助手</a>
+    </nav>
+    <!-- 主体 -->
+    <main class="wan_main">
+      <!-- 轮播图（JS 效果 1：自动播放 + 指示点） -->
+      <div class="wan_banner">
+        <div class="wan_banner_list" id="wanBannerList">
+          <a><img src="images/banner-01.svg" alt="轮播1"></a>
+          <a><img src="images/banner-02.svg" alt="轮播2"></a>
+          <a><img src="images/banner-03.svg" alt="轮播3"></a>
+        </div>
+        <div class="wan_banner_dots" id="wanBannerDots">
+          <span class="wan_on"></span><span></span><span></span>
+        </div>
+        <canvas class="wan_particle_canvas" id="wanParticle"></canvas>
+      </div>
+      <!-- 频道筛选（JS 效果 2：Tab 选项卡） -->
+      <div class="wan_channel" id="wanChannel">
+        <span class="wan_on" data-cid="0">综合</span>
+      </div>
+      <!-- 文章列表（接口渲染） -->
+      <div id="wanArticleList"></div>
+      <!-- 分页 -->
+      <div class="wan_pager" id="wanPager"></div>
+    </main>
+    <!-- 返回顶部（JS 效果 3：滚动监听） -->
+    <button class="wan_backtop" id="wanBacktop">↑</button>
+    <!-- 页脚 -->
+    <footer class="wan_footer">
+      <p>简书 · 记录与分享你的故事</p>
+      <p>© 2026 24001011008 万超然 · 高级网页设计I 三级项目</p>
+    </footer>
+    <!-- 底部下导航 -->
+    <nav class="wan_tabbar">
+      <a href="index.html" class="wan_on"><span class="wan_iconfont">&#xe601;</span><span>首页</span></a>
+      <a href="list.html"><span class="wan_iconfont">&#xe602;</span><span>文章</span></a>
+      <a href="ai-assistant.html"><span class="wan_iconfont">&#xe603;</span><span>AI</span></a>
+      <a href="profile.html"><span class="wan_iconfont">&#xe604;</span><span>我的</span></a>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

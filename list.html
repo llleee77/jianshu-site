@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：list.html 栏目/列表页（二级页）
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  功能：分类筛选、搜索过滤、卡片列表、分页
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简书 - 文章列表</title>
+  <link rel="stylesheet" href="css/wanchaoran.css">
+  <link rel="stylesheet" href="css/wan-iconfont.css">
+</head>
+<body>
+  <div class="wan_page">
+    <header class="wan_header">
+      <a class="wan_logo" href="index.html">简书</a>
+      <a class="wan_header_search" href="search.html">搜索感兴趣的内容</a>
+      <a class="wan_header_btn" href="ai-assistant.html"><span class="wan_iconfont">&#xe600;</span></a>
+    </header>
+    <main class="wan_main">
+      <!-- 分类筛选（Tab 选项卡） -->
+      <div class="wan_channel" id="wanChannel">
+        <span class="wan_on" data-cid="0">全部</span>
+      </div>
+      <!-- 搜索过滤（JS 效果：input 过滤） -->
+      <div class="wan_search_row">
+        <input class="wan_input" id="wanKw" placeholder="在结果中过滤标题关键词">
+      </div>
+      <div id="wanArticleList"></div>
+      <div class="wan_pager" id="wanPager"></div>
+    </main>
+    <footer class="wan_footer">
+      <p>简书 · 记录与分享你的故事</p>
+      <p>© 2026 24001011008 万超然 · 高级网页设计I 三级项目</p>
+    </footer>
+    <nav class="wan_tabbar">
+      <a href="index.html"><span class="wan_iconfont">&#xe601;</span><span>首页</span></a>
+      <a href="list.html" class="wan_on"><span class="wan_iconfont">&#xe602;</span><span>文章</span></a>
+      <a href="ai-assistant.html"><span class="wan_iconfont">&#xe603;</span><span>AI</span></a>
+      <a href="profile.html"><span class="wan_iconfont">&#xe604;</span><span>我的</span></a>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>

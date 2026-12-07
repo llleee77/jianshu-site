@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：search.html 搜索结果页
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  功能：关键词搜索接口、搜索历史（本地存储）、结果过滤
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简书 - 搜索</title>
+  <link rel="stylesheet" href="css/wanchaoran.css">
+  <link rel="stylesheet" href="css/wan-iconfont.css">
+</head>
+<body>
+  <div class="wan_page">
+    <header class="wan_header">
+      <a class="wan_header_btn" href="index.html"><span class="wan_iconfont">&#xe605;</span></a>
+      <input class="wan_input" id="wanKw" style="flex:1;height:32px;margin:0 8px;" placeholder="搜索文章标题、摘要、正文">
+      <button class="wan_btn" id="wanSearchBtn" style="width:52px;height:32px;font-size:13px;letter-spacing:0;margin:0;">搜索</button>
+    </header>
+    <main class="wan_main">
+      <div class="wan_section" id="wanHistoryBox" style="margin-top:10px;">
+        <h3>搜索历史 <span id="wanClearHistory" style="float:right;font-size:11px;color:var(--wan-red);font-weight:400;cursor:pointer;">清空</span></h3>
+        <div id="wanHistory" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+      <div id="wanResult"></div>
+    </main>
+    <footer class="wan_footer">
+      <p>© 2026 24001011008 万超然 · 高级网页设计I 三级项目</p>
+    </footer>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
