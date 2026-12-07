@@ -1,0 +1,12 @@
+{
+  "name": "jianshu-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "简书移动端网站 - 高级网页设计I 三级项目 - 万超然 24001011008",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0"
+  }
+}
