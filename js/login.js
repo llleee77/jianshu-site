@@ -1,6 +1,6 @@
 /* ============================================================
  * 文件：js/login.js 登录页脚本
- * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * 作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
  * JS 效果：表单校验（submit 事件 + 正则）、验证码加载与刷新、
  *          登录成功后 token 存 localStorage（状态保持）
  * ============================================================ */
@@ -46,7 +46,7 @@ document.getElementById('wcrLoginForm').addEventListener('submit', async (e) => 
     wcrAuth.save(r.data);          // 登录态保持
     location.href = 'profile.html';
   } else {
-    errBox.textContent = r.message;
+    errBox.textContent = r.msg;
     refreshCaptcha();
   }
 });

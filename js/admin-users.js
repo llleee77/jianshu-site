@@ -1,6 +1,6 @@
 /* ============================================================
  * 文件：js/admin-users.js 用户管理脚本
- * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * 作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
  * 功能：列表 + 搜索 + 分页 + 删除
  * ============================================================ */
 'use strict';
@@ -31,7 +31,7 @@ function bindRow() {
     b.addEventListener('click', async () => {
       if (!confirm('确认删除用户 ' + b.dataset.name + '？')) return;
       const r = await wcrAPI.del('/api/admin/user/' + b.dataset.del);
-      if (r.code === 0) loadList(); else alert(r.message);
+      if (r.code === 0) loadList(); else alert(r.msg);
     });
   });
 }

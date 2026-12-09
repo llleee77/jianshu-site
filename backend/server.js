@@ -2,7 +2,7 @@
  * 文件：backend/server.js
  * 项目：简书移动端网站（三级项目）· 高级网页设计I
  * 作者：万超然  学号：24001011008
- * 时间：2026-12-07
+ * 时间：2026-12-07　大模型：GLM（WorkBuddy）
  * 说明：Express + node:sqlite 真实后端（路径 A），提供全部 JSON 接口
  * ============================================================ */
 'use strict';
@@ -109,8 +109,8 @@ function requireToken(req) {
   if (!payload) return null;
   return db.prepare('SELECT id, username, nickname, role FROM wcr_user WHERE id = ?').get(payload.uid) || null;
 }
-const OK = (res, data) => res.json({ code: 0, message: 'ok', data });
-const ERR = (res, code, message) => res.json({ code, message, data: null });
+const OK = (res, data) => res.json({ code: 0, msg: 'ok', data });
+const ERR = (res, code, msgText) => res.json({ code, msg: msgText, data: null });
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..')));

@@ -1,7 +1,7 @@
 /* ============================================================
  * 文件：js/common.js 公共脚本
  * 项目：简书移动端网站（三级项目）· 高级网页设计I
- * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * 作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
  * 功能：fetch 封装、token 管理（登录态保持）、公共工具
  * ============================================================ */
 'use strict';
@@ -14,6 +14,9 @@ const wcrAPI = {
     if (token) headers['Authorization'] = 'Bearer ' + token;
     const resp = await fetch(url, { ...options, headers });
     const json = await resp.json();
+    // 前端约定：服务端返回的数据与错误信息输出到浏览器控制台
+    if (json.code === 0) console.log('[wcr-api]', url, json.data);
+    else console.error('[wcr-api]', url, 'code=' + json.code, json.msg);
     // 统一拦截：未登录时清除本地登录态
     if (json.code === 401) {
       localStorage.removeItem('wcr_token');

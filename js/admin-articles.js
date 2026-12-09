@@ -1,6 +1,6 @@
 /* ============================================================
  * 文件：js/admin-articles.js 文章管理脚本
- * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * 作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
  * 功能：列表 + 搜索 + 分页 + 新增/编辑（弹窗表单）+ 删除
  * ============================================================ */
 'use strict';
@@ -36,7 +36,7 @@ function bindRow() {
     b.addEventListener('click', async () => {
       if (!confirm('确认删除该文章？')) return;
       const r = await wcrAPI.del('/api/admin/article/' + b.dataset.del);
-      if (r.code === 0) loadList(); else alert(r.message);
+      if (r.code === 0) loadList(); else alert(r.msg);
     });
   });
   tbody.querySelectorAll('[data-edit]').forEach((b) => {
@@ -84,7 +84,7 @@ document.getElementById('mSave').addEventListener('click', async () => {
   if (r.code === 0) {
     modal.classList.remove('wcr_show');
     loadList();
-  } else { alert(r.message); }
+  } else { alert(r.msg); }
 });
 document.getElementById('wcrKw').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { currentPage = 1; loadList(); }

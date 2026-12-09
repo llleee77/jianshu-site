@@ -33,7 +33,7 @@ jianshu-site/
 
 - 前端禁用 Vue / React / jQuery / Bootstrap / 任何 UI 组件库与 CSS 框架
 - 所有静态资源（图片、图标、字体、ECharts）全部本地化，禁止任何 CDN 链接
-- 接口统一返回 `{ code, message, data }` 结构；管理接口未登录返回 401
+- 
 - 每个 HTML/JS 文件头部注释写明：姓名、学号、时间
 - 密码使用 SHA256 + 随机盐加密存储（crypto 模块）
 - LLM API Key 存放于 `backend/.env`（不提交到 Git），前端不可见

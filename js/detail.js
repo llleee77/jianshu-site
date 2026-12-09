@@ -1,6 +1,6 @@
 /* ============================================================
  * 文件：js/detail.js 详情页脚本
- * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * 作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
  * 功能：URL 传参取 id（URLSearchParams）→ 详情接口 → 渲染
  *       评论展示与发表（登录态）、相关推荐、AI 摘要调用
  * ============================================================ */
@@ -16,7 +16,7 @@ async function loadDetail() {
   }
   const r = await wcrAPI.get('/api/article/detail?id=' + articleId);
   if (r.code !== 0) {
-    document.getElementById('wcrTitle').textContent = r.message;
+    document.getElementById('wcrTitle').textContent = r.msg;
     return;
   }
   const { article: a, comments, related } = r.data;
@@ -82,7 +82,7 @@ document.getElementById('wcrAiBtn').addEventListener('click', async () => {
   if (r.code === 0) {
     box.textContent = '🤖 ' + r.data.reply;
   } else {
-    box.textContent = '⚠️ ' + r.message;
+    box.textContent = '⚠️ ' + r.msg;
   }
   btn.disabled = false;
   btn.textContent = '生成本文 AI 摘要';

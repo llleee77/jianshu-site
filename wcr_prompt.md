@@ -15,3 +15,11 @@
 
 **产出与修改**：全项目命名前缀由 wan_ 更名为 wcr_（CSS 类名、HTML id、JS 变量/函数、SQLite 表名）；
 agents.md 命名约定同步更新；本文件建立并作为后续提示词的唯一记录入口（附加写入）。
+
+## 2026-12-09 08:14　模型：GLM（WorkBuddy）
+
+**提示词原文**（用户提供老师投影的 agents.md 标准格式照片）：
+
+> 我的有按老师这个要求吗（附老师展示的 agents.md 照片：一件事以姓名首字母开头；每个文件头注释含姓名/学号/时间/大模型；wcr_prompt.md 追加记录时间/提示词全文/大模型；backend/wcr_interface.md 追加接口路径/HTTP 方法/请求参数/响应格式/修改时间；backend/wcr_database.md 追加建表修改 SQL 与 INSERT 测试数据并保证完整重建；统一 JSON 响应格式 {"code": 0, "msg": "提示信息", "data": {...}}，code=0 成功非 0 失败；前端约定：服务端返回的数据和错误信息输出到浏览器控制台 console.log/console.error）
+
+**产出与修改**：响应字段 message 全部改为 msg；全部文件头注释补"大模型：GLM（WorkBuddy）"；接口文档迁移为 backend/wcr_interface.md（追加式含修改时间）；新建 backend/wcr_database.md（追加式 SQL+INSERT+完整重建说明）；前端 common.js 增加 console.log/console.error 输出；agents.md 按老师格式重写。

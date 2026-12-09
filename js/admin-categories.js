@@ -1,6 +1,6 @@
 /* ============================================================
  * 文件：js/admin-categories.js 分类管理脚本
- * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * 作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
  * 功能：列表 + 搜索 + 新增/编辑/删除
  * ============================================================ */
 'use strict';
@@ -30,7 +30,7 @@ function bindRow() {
     b.addEventListener('click', async () => {
       if (!confirm('删除分类不会删除文章，确认删除？')) return;
       const r = await wcrAPI.del('/api/admin/category/' + b.dataset.del);
-      if (r.code === 0) loadList(); else alert(r.message);
+      if (r.code === 0) loadList(); else alert(r.msg);
     });
   });
   tbody.querySelectorAll('[data-edit]').forEach((b) => {
@@ -62,7 +62,7 @@ document.getElementById('mSave').addEventListener('click', async () => {
   if (r.code === 0) {
     modal.classList.remove('wcr_show');
     loadList();
-  } else { alert(r.message); }
+  } else { alert(r.msg); }
 });
 document.getElementById('wcrKw').addEventListener('input', loadList);
 

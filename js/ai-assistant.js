@@ -1,6 +1,6 @@
 /* ============================================================
  * 文件：js/ai-assistant.js AI 阅读助手脚本
- * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * 作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
  * 功能：LLM 调用（后端 /api/ai/chat 转发 DeepSeek 兼容接口）
  * ============================================================ */
 'use strict';
@@ -29,7 +29,7 @@ async function send() {
 
   const r = await wcrAPI.post('/api/ai/chat', { message: text });
   loading.remove();
-  addMsg(r.code === 0 ? r.data.reply : '⚠️ ' + r.message, false);
+  addMsg(r.code === 0 ? r.data.reply : '⚠️ ' + r.msg, false);
 }
 
 document.getElementById('wcrAiSend').addEventListener('click', send);

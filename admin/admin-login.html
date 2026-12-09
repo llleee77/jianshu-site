@@ -2,7 +2,7 @@
 <!-- ============================================================
   页面：admin/admin-login.html 后台登录页
   项目：简书移动端网站（三级项目）· 高级网页设计I
-  作者：万超然  学号：24001011008  时间：2026-12-07
+  作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
   功能：后台登录（token 校验 + 管理员角色判断）
 ============================================================ -->
 <html lang="zh-CN">
@@ -67,7 +67,7 @@
       }
       const r = await wcrAPI.post('/api/user/login', { username, password, cid: captchaCid, code });
       if (r.code !== 0) {
-        errBox.textContent = r.message;
+        errBox.textContent = r.msg;
         refreshCaptcha();
         return;
       }

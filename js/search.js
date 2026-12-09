@@ -1,6 +1,6 @@
 /* ============================================================
  * 文件：js/search.js 搜索页脚本
- * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * 作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
  * JS 效果：搜索接口调用、搜索历史（localStorage 本地存储）
  * ============================================================ */
 'use strict';
@@ -43,7 +43,7 @@ async function doSearch() {
   if (!kw) { resultBox.innerHTML = '<div class="wcr_card" style="text-align:center;color:#999;">请输入关键词</div>'; return; }
   saveHistory(kw);
   const r = await wcrAPI.get('/api/article/search?kw=' + encodeURIComponent(kw));
-  if (r.code !== 0) { resultBox.innerHTML = '<div class="wcr_card">' + r.message + '</div>'; return; }
+  if (r.code !== 0) { resultBox.innerHTML = '<div class="wcr_card">' + r.msg + '</div>'; return; }
   const { total, list } = r.data;
   resultBox.innerHTML =
     `<div class="wcr_section" style="font-size:13px;color:#999;">找到 <b style="color:var(--wcr-red);">${total}</b> 篇与「${wcrEsc(kw)}」相关的文章</div>` +

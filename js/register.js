@@ -1,6 +1,6 @@
 /* ============================================================
  * 文件：js/register.js 注册页脚本
- * 作者：万超然  学号：24001011008  时间：2026-12-07
+ * 作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
  * JS 效果：正则表单校验、验证码、注册接口调用
  * ============================================================ */
 'use strict';
@@ -38,7 +38,7 @@ document.getElementById('wcrRegForm').addEventListener('submit', async (e) => {
     alert('注册成功，请登录');
     location.href = 'login.html';
   } else {
-    errBox.textContent = r.message;
+    errBox.textContent = r.msg;
     refreshCaptcha();
   }
 });
