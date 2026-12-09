@@ -1,21 +1,21 @@
 /* 本地 iconfont 字体（自制，万超然 24001011008） */
 @font-face {
-  font-family: "wan-iconfont";
+  font-family: "wcr-iconfont";
   src: url("../fonts/wan-iconfont.woff") format("woff"),
        url("../fonts/wan-iconfont.ttf") format("truetype");
   font-display: block;
 }
 
-.wan_iconfont {
-  font-family: "wan-iconfont" !important;
+.wcr_iconfont {
+  font-family: "wcr-iconfont" !important;
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-.wan_icon-e600::before { content: "\e600"; }
-.wan_icon-e601::before { content: "\e601"; }
-.wan_icon-e602::before { content: "\e602"; }
-.wan_icon-e603::before { content: "\e603"; }
-.wan_icon-e604::before { content: "\e604"; }
-.wan_icon-e605::before { content: "\e605"; }
+.wcr_icon-e600::before { content: "\e600"; }
+.wcr_icon-e601::before { content: "\e601"; }
+.wcr_icon-e602::before { content: "\e602"; }
+.wcr_icon-e603::before { content: "\e603"; }
+.wcr_icon-e604::before { content: "\e604"; }
+.wcr_icon-e605::before { content: "\e605"; }

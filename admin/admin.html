@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：admin/admin.html 后台仪表盘
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  功能：登录态鉴权拦截、统计卡片、ECharts 图表（接口真实数据）
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 仪表盘</title>
+  <link rel="stylesheet" href="../css/wanchaoran.css">
+  <script src="../js/echarts.min.js"></script>
+</head>
+<body>
+  <div class="wcr_admin_body">
+    <header class="wcr_admin_header">
+      <b>简书 · 后台管理</b>
+      <a href="#" id="wcrLogout">退出</a>
+    </header>
+    <nav class="wcr_admin_nav">
+      <a href="admin.html" class="wcr_on">仪表盘</a>
+      <a href="admin-articles.html">文章管理</a>
+      <a href="admin-categories.html">分类管理</a>
+      <a href="admin-users.html">用户管理</a>
+    </nav>
+    <div class="wcr_stat_grid">
+      <div class="wcr_stat_card wcr_hover_lift"><b id="stArticles">-</b><span>文章总数</span></div>
+      <div class="wcr_stat_card wcr_hover_lift"><b id="stUsers">-</b><span>用户总数</span></div>
+      <div class="wcr_stat_card wcr_hover_lift"><b id="stComments">-</b><span>评论总数</span></div>
+      <div class="wcr_stat_card wcr_hover_lift"><b id="stViews">-</b><span>总浏览量</span></div>
+    </div>
+    <div class="wcr_chart_card">
+      <h4>各分类文章数量（接口真实数据）</h4>
+      <div id="chartCategory" style="height:260px;"></div>
+    </div>
+    <div class="wcr_chart_card">
+      <h4>近 7 天文章发布趋势（接口真实数据）</h4>
+      <div id="chartRecent" style="height:260px;"></div>
+    </div>
+  </div>
+  <script src="../js/common.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

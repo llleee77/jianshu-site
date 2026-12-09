@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body { font-family: "Microsoft YaHei"; background: #fff; padding: 18px 20px; }
+h3 { font-size: 15px; margin: 10px 0 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 11px; }
+th, td { border: 1px solid #d8dde3; padding: 5px 7px; text-align: left; }
+th { background: #f0f3f6; }
+td { color: #2b3a4a; }
+pre { font-family: Consolas, monospace; font-size: 11px; background: #f6f8fa; padding: 10px; }
+</style></head><body>
+<h1 style="font-size:19px;margin:0 0 4px;">数据库记录与测试数据</h1><div style="color:#666;font-size:13px;margin-bottom:6px;">姓名：万超然　学号：24001011008　数据库：SQLite（backend/wanchaoran.db）　表名前缀：wcr_</div><h3>wcr_article 表测试数据（SQLite 实时查询）</h3>
+<table id="t"><thead><tr><th>id</th><th>title</th><th>category</th><th>author</th><th>views</th></tr></thead><tbody></tbody></table>
+<h3>wcr_category 表</h3>
+<table id="c"><thead><tr><th>id</th><th>name</th><th>sort</th></tr></thead><tbody></tbody></table>
+<h3>建表 SQL（节选）</h3>
+<pre>CREATE TABLE IF NOT EXISTS wcr_article (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  abstract TEXT, content TEXT,
+  cover TEXT DEFAULT 'images/cover-01.svg',
+  category_id INTEGER REFERENCES wcr_category(id),
+  author TEXT, views INTEGER DEFAULT 0,
+  created_at TEXT DEFAULT (datetime('now','localtime'))
+);</pre>
+<script>
+fetch('/api/article/list?page=1&size=4').then(r=>r.json()).then(j=>{
+  document.querySelector('#t tbody').innerHTML = j.data.list.map(a=>`<tr><td>${a.id}</td><td>${a.title.slice(0,22)}</td><td>${a.category}</td><td>${a.author}</td><td>${a.views}</td></tr>`).join('');
+});
+fetch('/api/category/list').then(r=>r.json()).then(j=>{
+  document.querySelector('#c tbody').innerHTML = j.data.map(c=>`<tr><td>${c.id}</td><td>${c.name}</td><td>${c.sort}</td></tr>`).join('');
+});
+</script>
+</body></html>

@@ -2,7 +2,7 @@
 
 ## 命名约定
 
-- CSS 类名、JS 变量/函数、数据表名一律以姓名拼音 `wan` 开头：如 `wan_header`、`wanAPI`、`wan_article`
+- CSS 类名、JS 变量/函数、数据表名一律以姓名拼音 `wcr` 开头：如 `wcr_header`、`wcrAPI`、`wcr_article`
 - 文件与目录全部使用英文小写 + 连字符，禁止汉字命名
 - HTML 文件名与页面语义一致：`index.html`、`list.html`、`detail.html`、`login.html`、`register.html`、`profile.html`、`search.html`、`about.html`、`ai-assistant.html`
 - 后台页面集中在 `admin/` 目录，以 `admin-` 前缀命名

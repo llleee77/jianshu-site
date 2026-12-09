@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：admin/admin-categories.html 分类管理（实体2）
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  功能：列表、搜索、分页、新增、编辑、删除
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 分类管理</title>
+  <link rel="stylesheet" href="../css/wanchaoran.css">
+</head>
+<body>
+  <div class="wcr_admin_body">
+    <header class="wcr_admin_header">
+      <b>简书 · 后台管理</b>
+      <a href="#" id="wcrLogout">退出</a>
+    </header>
+    <nav class="wcr_admin_nav">
+      <a href="admin.html">仪表盘</a>
+      <a href="admin-articles.html">文章管理</a>
+      <a href="admin-categories.html" class="wcr_on">分类管理</a>
+      <a href="admin-users.html">用户管理</a>
+    </nav>
+    <div class="wcr_search_row">
+      <input class="wcr_input" id="wcrKw" placeholder="搜索分类名">
+      <button class="wcr_btn_add" id="wcrAddBtn">+ 新增</button>
+    </div>
+    <div class="wcr_table_wrap">
+      <table class="wcr_table">
+        <thead><tr><th>ID</th><th>分类名</th><th>排序</th><th>文章数</th><th>操作</th></tr></thead>
+        <tbody id="wcrTbody"><tr><td colspan="5">加载中…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="wcr_modal_mask" id="wcrModal">
+    <div class="wcr_modal">
+      <h4 id="wcrModalTitle">新增分类</h4>
+      <div class="wcr_field"><label>分类名</label><input class="wcr_input" id="mName"></div>
+      <div class="wcr_field"><label>排序</label><input class="wcr_input" id="mSort" type="number" value="0"></div>
+      <div class="wcr_modal_btns">
+        <button class="wcr_btn_cancel" id="mCancel">取消</button>
+        <button class="wcr_btn" id="mSave" style="margin:0;">保存</button>
+      </div>
+    </div>
+  </div>
+  <script src="../js/common.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-categories.js"></script>
+</body>
+</html>

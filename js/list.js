@@ -9,13 +9,13 @@ let currentCid = 0;
 let currentPage = 1;
 let keyword = '';
 
-const channel = document.getElementById('wanChannel');
-const listBox = document.getElementById('wanArticleList');
-const pager = document.getElementById('wanPager');
-const kwInput = document.getElementById('wanKw');
+const channel = document.getElementById('wcrChannel');
+const listBox = document.getElementById('wcrArticleList');
+const pager = document.getElementById('wcrPager');
+const kwInput = document.getElementById('wcrKw');
 
 async function loadCategories() {
-  const r = await wanAPI.get('/api/category/list');
+  const r = await wcrAPI.get('/api/category/list');
   if (r.code !== 0) return;
   for (const c of r.data) {
     const s = document.createElement('span');
@@ -26,8 +26,8 @@ async function loadCategories() {
 }
 channel.addEventListener('click', (e) => {
   if (e.target.tagName !== 'SPAN') return;
-  for (const s of channel.children) s.classList.remove('wan_on');
-  e.target.classList.add('wan_on');
+  for (const s of channel.children) s.classList.remove('wcr_on');
+  e.target.classList.add('wcr_on');
   currentCid = Number(e.target.dataset.cid) || 0;
   currentPage = 1;
   loadArticles();
@@ -39,7 +39,7 @@ kwInput.addEventListener('input', () => {
   applyFilter();
 });
 function applyFilter() {
-  const cards = listBox.querySelectorAll('.wan_card');
+  const cards = listBox.querySelectorAll('.wcr_card');
   cards.forEach((c) => {
     const title = c.querySelector('h3').textContent.toLowerCase();
     c.style.display = title.includes(keyword) ? '' : 'none';
@@ -47,10 +47,10 @@ function applyFilter() {
 }
 
 async function loadArticles() {
-  const r = await wanAPI.get(`/api/article/list?page=${currentPage}&size=5${currentCid ? '&cid=' + currentCid : ''}`);
+  const r = await wcrAPI.get(`/api/article/list?page=${currentPage}&size=5${currentCid ? '&cid=' + currentCid : ''}`);
   if (r.code !== 0) return;
   const { total, list } = r.data;
-  listBox.innerHTML = list.map(wanCardHTML).join('') || '<div class="wan_card" style="text-align:center;color:#999;">暂无文章</div>';
+  listBox.innerHTML = list.map(wcrCardHTML).join('') || '<div class="wcr_card" style="text-align:center;color:#999;">暂无文章</div>';
   applyFilter();
   renderPager(total);
 }
@@ -58,7 +58,7 @@ function renderPager(total) {
   const pages = Math.ceil(total / 5);
   let html = `<button ${currentPage === 1 ? 'disabled' : ''} data-p="${currentPage - 1}">‹</button>`;
   for (let i = 1; i <= pages; i++) {
-    html += `<button class="${i === currentPage ? 'wan_on' : ''}" data-p="${i}">${i}</button>`;
+    html += `<button class="${i === currentPage ? 'wcr_on' : ''}" data-p="${i}">${i}</button>`;
   }
   html += `<button ${currentPage === pages ? 'disabled' : ''} data-p="${currentPage + 1}">›</button>`;
   pager.innerHTML = pages > 1 ? html : '';

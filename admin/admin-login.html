@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：admin/admin-login.html 后台登录页
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-07
+  功能：后台登录（token 校验 + 管理员角色判断）
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 登录</title>
+  <link rel="stylesheet" href="../css/wanchaoran.css">
+  <link rel="stylesheet" href="css/wan-iconfont.css">
+</head>
+<body>
+  <div class="wcr_admin_body">
+    <main style="padding:60px 24px 0;">
+      <form class="wcr_form" id="wcrLoginForm" style="padding:0;">
+        <h2>后台管理登录</h2>
+        <div class="wcr_field">
+          <label>管理员账号</label>
+          <input class="wcr_input" id="wcrUsername" placeholder="admin">
+        </div>
+        <div class="wcr_field">
+          <label>密码</label>
+          <input class="wcr_input" id="wcrPassword" type="password" placeholder="admin123">
+        </div>
+        <div class="wcr_field">
+          <label>图形验证码</label>
+          <div class="wcr_captcha_row">
+            <input class="wcr_input" id="wcrCode" placeholder="输入右侧字符" maxlength="4">
+            <img class="wcr_captcha_img" id="wcrCaptcha" title="点击刷新" alt="验证码">
+          </div>
+        </div>
+        <div class="wcr_form_error" id="wcrError"></div>
+        <button class="wcr_btn" type="submit">登录后台</button>
+        <div class="wcr_form_link">仅管理员账号可进入后台（未登录访问后台页面会被拦截）</div>
+      </form>
+    </main>
+  </div>
+  <script src="../js/common.js"></script>
+  <script>
+    /* 后台登录脚本（内联：表单校验 + 验证码 + token 保持） */
+    'use strict';
+    const captchaImg = document.getElementById('wcrCaptcha');
+    let captchaCid = '';
+    async function refreshCaptcha() {
+      const r = await wcrAPI.get('/api/user/captcha');
+      if (r.code !== 0) return;
+      captchaCid = r.data.cid;
+      captchaImg.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(r.data.svg);
+    }
+    captchaImg.addEventListener('click', refreshCaptcha);
+    refreshCaptcha();
+
+    document.getElementById('wcrLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('wcrError');
+      const username = document.getElementById('wcrUsername').value.trim();
+      const password = document.getElementById('wcrPassword').value;
+      const code = document.getElementById('wcrCode').value.trim();
+      errBox.textContent = '';
+      if (!username || password.length < 6 || code.length !== 4) {
+        errBox.textContent = '请完整填写账号、密码与验证码';
+        return;
+      }
+      const r = await wcrAPI.post('/api/user/login', { username, password, cid: captchaCid, code });
+      if (r.code !== 0) {
+        errBox.textContent = r.message;
+        refreshCaptcha();
+        return;
+      }
+      if (r.data.role !== 'admin') {
+        errBox.textContent = '该账号不是管理员';
+        refreshCaptcha();
+        return;
+      }
+      wcrAuth.save(r.data);
+      location.href = 'admin.html';
+    });
+  </script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 
 (async function () {
   try {
-  const r = await wanAPI.get('/api/admin/stat/overview');
+  const r = await wcrAPI.get('/api/admin/stat/overview');
   if (r.code !== 0) return;
   const d = r.data;
 

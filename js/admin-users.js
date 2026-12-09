@@ -5,37 +5,37 @@
  * ============================================================ */
 'use strict';
 
-const tbody = document.getElementById('wanTbody');
-const pager = document.getElementById('wanPager');
+const tbody = document.getElementById('wcrTbody');
+const pager = document.getElementById('wcrPager');
 let currentPage = 1;
 
 async function loadList() {
-  const kw = document.getElementById('wanKw').value.trim();
-  const r = await wanAPI.get(`/api/admin/user/list?page=${currentPage}&size=8${kw ? '&kw=' + encodeURIComponent(kw) : ''}`);
+  const kw = document.getElementById('wcrKw').value.trim();
+  const r = await wcrAPI.get(`/api/admin/user/list?page=${currentPage}&size=8${kw ? '&kw=' + encodeURIComponent(kw) : ''}`);
   if (r.code !== 0) return;
   const { total, list } = r.data;
   tbody.innerHTML = list.map((u) => `
     <tr>
       <td>${u.id}</td>
-      <td>${wanEsc(u.username)}</td>
-      <td>${wanEsc(u.nickname)}</td>
-      <td>${u.role === 'admin' ? '<span style="color:var(--wan-red)">管理员</span>' : '用户'}</td>
+      <td>${wcrEsc(u.username)}</td>
+      <td>${wcrEsc(u.nickname)}</td>
+      <td>${u.role === 'admin' ? '<span style="color:var(--wcr-red)">管理员</span>' : '用户'}</td>
       <td>${(u.created_at || '').slice(0, 10)}</td>
-      <td><button class="wan_btn_del" data-del="${u.id}" data-name="${wanEsc(u.username)}">删除</button></td>
+      <td><button class="wcr_btn_del" data-del="${u.id}" data-name="${wcrEsc(u.username)}">删除</button></td>
     </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:#999;">暂无数据</td></tr>';
-  wanRenderPager(pager, total, currentPage, 8, (p) => { currentPage = p; loadList(); });
+  wcrRenderPager(pager, total, currentPage, 8, (p) => { currentPage = p; loadList(); });
   bindRow();
 }
 function bindRow() {
   tbody.querySelectorAll('[data-del]').forEach((b) => {
     b.addEventListener('click', async () => {
       if (!confirm('确认删除用户 ' + b.dataset.name + '？')) return;
-      const r = await wanAPI.del('/api/admin/user/' + b.dataset.del);
+      const r = await wcrAPI.del('/api/admin/user/' + b.dataset.del);
       if (r.code === 0) loadList(); else alert(r.message);
     });
   });
 }
-document.getElementById('wanKw').addEventListener('keydown', (e) => {
+document.getElementById('wcrKw').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { currentPage = 1; loadList(); }
 });
 

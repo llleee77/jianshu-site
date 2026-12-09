@@ -6,15 +6,15 @@
 'use strict';
 
 /* ---------- 轮播图（自动播放 + 指示点切换） ---------- */
-const banner = document.getElementById('wanBannerList');
-const dots = document.getElementById('wanBannerDots').children;
+const banner = document.getElementById('wcrBannerList');
+const dots = document.getElementById('wcrBannerDots').children;
 let cur = 0;
 const total = banner.children.length;
 function goSlide(n) {
   cur = (n + total) % total;
   banner.style.transform = `translateX(-${cur * 100}%)`;
-  for (const d of dots) d.classList.remove('wan_on');
-  dots[cur].classList.add('wan_on');
+  for (const d of dots) d.classList.remove('wcr_on');
+  dots[cur].classList.add('wcr_on');
 }
 let timer = setInterval(() => goSlide(cur + 1), 3000);
 for (let i = 0; i < dots.length; i++) {
@@ -30,7 +30,7 @@ banner.addEventListener('touchend', (e) => {
 });
 
 /* ---------- canvas 粒子背景（动画：canvas + requestAnimationFrame） ---------- */
-const cv = document.getElementById('wanParticle');
+const cv = document.getElementById('wcrParticle');
 const ctx = cv.getContext('2d');
 function fitCanvas() {
   cv.width = cv.offsetWidth;
@@ -69,12 +69,12 @@ function frame() {
 frame();
 
 /* ---------- 频道 Tab（点击切换分类并加载列表） ---------- */
-const channel = document.getElementById('wanChannel');
+const channel = document.getElementById('wcrChannel');
 let currentCid = 0;
 let currentPage = 1;
 
 async function loadCategories() {
-  const r = await wanAPI.get('/api/category/list');
+  const r = await wcrAPI.get('/api/category/list');
   if (r.code !== 0) return;
   for (const c of r.data) {
     const s = document.createElement('span');
@@ -87,8 +87,8 @@ async function loadCategories() {
 function bindChannel() {
   channel.addEventListener('click', (e) => {
     if (e.target.tagName !== 'SPAN') return;
-    for (const s of channel.children) s.classList.remove('wan_on');
-    e.target.classList.add('wan_on');
+    for (const s of channel.children) s.classList.remove('wcr_on');
+    e.target.classList.add('wcr_on');
     currentCid = Number(e.target.dataset.cid) || 0;
     currentPage = 1;
     loadArticles();
@@ -96,20 +96,20 @@ function bindChannel() {
 }
 
 /* ---------- 文章列表渲染 + 分页 ---------- */
-const listBox = document.getElementById('wanArticleList');
-const pager = document.getElementById('wanPager');
+const listBox = document.getElementById('wcrArticleList');
+const pager = document.getElementById('wcrPager');
 async function loadArticles() {
-  const r = await wanAPI.get(`/api/article/list?page=${currentPage}&size=4${currentCid ? '&cid=' + currentCid : ''}`);
+  const r = await wcrAPI.get(`/api/article/list?page=${currentPage}&size=4${currentCid ? '&cid=' + currentCid : ''}`);
   if (r.code !== 0) return;
   const { total, list } = r.data;
-  listBox.innerHTML = list.map(wanCardHTML).join('') || '<div class="wan_card" style="text-align:center;color:#999;">该分类下暂无文章</div>';
+  listBox.innerHTML = list.map(wcrCardHTML).join('') || '<div class="wcr_card" style="text-align:center;color:#999;">该分类下暂无文章</div>';
   renderPager(total);
 }
 function renderPager(total) {
   const pages = Math.ceil(total / 4);
   let html = `<button ${currentPage === 1 ? 'disabled' : ''} data-p="${currentPage - 1}">‹</button>`;
   for (let i = 1; i <= pages; i++) {
-    html += `<button class="${i === currentPage ? 'wan_on' : ''}" data-p="${i}">${i}</button>`;
+    html += `<button class="${i === currentPage ? 'wcr_on' : ''}" data-p="${i}">${i}</button>`;
   }
   html += `<button ${currentPage === pages ? 'disabled' : ''} data-p="${currentPage + 1}">›</button>`;
   pager.innerHTML = pages > 1 ? html : '';
@@ -118,13 +118,13 @@ pager.addEventListener('click', (e) => {
   if (e.target.tagName !== 'BUTTON' || e.target.disabled) return;
   currentPage = Number(e.target.dataset.p);
   loadArticles();
-  document.querySelector('.wan_main').scrollIntoView({ behavior: 'smooth' });
+  document.querySelector('.wcr_main').scrollIntoView({ behavior: 'smooth' });
 });
 
 /* ---------- 滚动监听：返回顶部 ---------- */
-const backtop = document.getElementById('wanBacktop');
+const backtop = document.getElementById('wcrBacktop');
 window.addEventListener('scroll', () => {
-  backtop.classList.toggle('wan_show', window.scrollY > 300);
+  backtop.classList.toggle('wcr_show', window.scrollY > 300);
 });
 backtop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 

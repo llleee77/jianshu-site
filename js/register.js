@@ -5,11 +5,11 @@
  * ============================================================ */
 'use strict';
 
-const captchaImg = document.getElementById('wanCaptcha');
+const captchaImg = document.getElementById('wcrCaptcha');
 let captchaCid = '';
 
 async function refreshCaptcha() {
-  const r = await wanAPI.get('/api/user/captcha');
+  const r = await wcrAPI.get('/api/user/captcha');
   if (r.code !== 0) return;
   captchaCid = r.data.cid;
   captchaImg.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(r.data.svg);
@@ -17,14 +17,14 @@ async function refreshCaptcha() {
 captchaImg.addEventListener('click', refreshCaptcha);
 refreshCaptcha();
 
-document.getElementById('wanRegForm').addEventListener('submit', async (e) => {
+document.getElementById('wcrRegForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const errBox = document.getElementById('wanError');
-  const username = document.getElementById('wanUsername').value.trim();
-  const nickname = document.getElementById('wanNickname').value.trim();
-  const password = document.getElementById('wanPassword').value;
-  const password2 = document.getElementById('wanPassword2').value;
-  const code = document.getElementById('wanCode').value.trim();
+  const errBox = document.getElementById('wcrError');
+  const username = document.getElementById('wcrUsername').value.trim();
+  const nickname = document.getElementById('wcrNickname').value.trim();
+  const password = document.getElementById('wcrPassword').value;
+  const password2 = document.getElementById('wcrPassword2').value;
+  const code = document.getElementById('wcrCode').value.trim();
   errBox.textContent = '';
 
   if (!/^[a-zA-Z0-9_]{3,16}$/.test(username)) { errBox.textContent = '用户名需为 3-16 位字母数字下划线'; return; }
@@ -33,7 +33,7 @@ document.getElementById('wanRegForm').addEventListener('submit', async (e) => {
   if (password !== password2) { errBox.textContent = '两次密码输入不一致'; return; }
   if (code.length !== 4) { errBox.textContent = '请输入 4 位验证码'; return; }
 
-  const r = await wanAPI.post('/api/user/register', { username, password, nickname, cid: captchaCid, code });
+  const r = await wcrAPI.post('/api/user/register', { username, password, nickname, cid: captchaCid, code });
   if (r.code === 0) {
     alert('注册成功，请登录');
     location.href = 'login.html';

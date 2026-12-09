@@ -6,18 +6,18 @@
  * ============================================================ */
 'use strict';
 
-const wanAPI = {
+const wcrAPI = {
   /* 统一请求：自动携带 token，401 统一拦截 */
   async request(url, options = {}) {
-    const token = localStorage.getItem('wan_token');
+    const token = localStorage.getItem('wcr_token');
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
     if (token) headers['Authorization'] = 'Bearer ' + token;
     const resp = await fetch(url, { ...options, headers });
     const json = await resp.json();
     // 统一拦截：未登录时清除本地登录态
     if (json.code === 401) {
-      localStorage.removeItem('wan_token');
-      localStorage.removeItem('wan_user');
+      localStorage.removeItem('wcr_token');
+      localStorage.removeItem('wcr_user');
     }
     return json;
   },
@@ -27,33 +27,33 @@ const wanAPI = {
   del(url) { return this.request(url, { method: 'DELETE' }); }
 };
 
-const wanAuth = {
+const wcrAuth = {
   /* 登录态保持：token 与用户信息存 localStorage */
   save(data) {
-    localStorage.setItem('wan_token', data.token);
-    localStorage.setItem('wan_user', JSON.stringify(data));
+    localStorage.setItem('wcr_token', data.token);
+    localStorage.setItem('wcr_user', JSON.stringify(data));
   },
   user() {
-    try { return JSON.parse(localStorage.getItem('wan_user') || 'null'); }
+    try { return JSON.parse(localStorage.getItem('wcr_user') || 'null'); }
     catch (e) { return null; }
   },
-  token() { return localStorage.getItem('wan_token') || ''; },
+  token() { return localStorage.getItem('wcr_token') || ''; },
   logout() {
-    localStorage.removeItem('wan_token');
-    localStorage.removeItem('wan_user');
+    localStorage.removeItem('wcr_token');
+    localStorage.removeItem('wcr_user');
   },
   isAdmin() { const u = this.user(); return !!u && u.role === 'admin'; }
 };
 
 /* HTML 转义，防注入 */
-function wanEsc(str) {
+function wcrEsc(str) {
   return String(str || '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 }
 
 /* 时间格式化（相对） */
-function wanTimeAgo(t) {
+function wcrTimeAgo(t) {
   if (!t) return '';
   const d = new Date(t.replace(' ', 'T'));
   const diff = (Date.now() - d.getTime()) / 1000;
@@ -64,15 +64,15 @@ function wanTimeAgo(t) {
 }
 
 /* 渲染文章卡片公共片段 */
-function wanCardHTML(a) {
-  return `<a class="wan_card wan_hover_lift" href="detail.html?id=${a.id}">
-    <h3>${wanEsc(a.title)}</h3>
-    <p>${wanEsc(a.abstract)}</p>
-    <div class="wan_card_meta">
-      <span class="wan_meta_name">${wanEsc(a.author)}</span>
+function wcrCardHTML(a) {
+  return `<a class="wcr_card wcr_hover_lift" href="detail.html?id=${a.id}">
+    <h3>${wcrEsc(a.title)}</h3>
+    <p>${wcrEsc(a.abstract)}</p>
+    <div class="wcr_card_meta">
+      <span class="wcr_meta_name">${wcrEsc(a.author)}</span>
       <span>${a.views} 阅读</span>
-      <span>${wanEsc(a.category || '')}</span>
-      <span>${wanTimeAgo(a.created_at)}</span>
+      <span>${wcrEsc(a.category || '')}</span>
+      <span>${wcrTimeAgo(a.created_at)}</span>
     </div>
   </a>`;
 }

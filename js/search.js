@@ -5,10 +5,10 @@
  * ============================================================ */
 'use strict';
 
-const kwInput = document.getElementById('wanKw');
-const resultBox = document.getElementById('wanResult');
-const historyBox = document.getElementById('wanHistory');
-const HISTORY_KEY = 'wan_search_history';
+const kwInput = document.getElementById('wcrKw');
+const resultBox = document.getElementById('wcrResult');
+const historyBox = document.getElementById('wcrHistory');
+const HISTORY_KEY = 'wcr_search_history';
 
 /* 搜索历史（本地存储） */
 function getHistory() {
@@ -26,13 +26,13 @@ function saveHistory(kw) {
 function renderHistory() {
   const h = getHistory();
   historyBox.innerHTML = h.length
-    ? h.map((x) => `<span style="background:var(--wan-bg);padding:5px 14px;border-radius:14px;font-size:13px;cursor:pointer;color:var(--wan-text2);">${wanEsc(x)}</span>`).join('')
+    ? h.map((x) => `<span style="background:var(--wcr-bg);padding:5px 14px;border-radius:14px;font-size:13px;cursor:pointer;color:var(--wcr-text2);">${wcrEsc(x)}</span>`).join('')
     : '<span style="font-size:13px;color:#999;">暂无搜索历史</span>';
   historyBox.querySelectorAll('span[style*="cursor"]').forEach((s) => {
     s.addEventListener('click', () => { kwInput.value = s.textContent; doSearch(); });
   });
 }
-document.getElementById('wanClearHistory').addEventListener('click', () => {
+document.getElementById('wcrClearHistory').addEventListener('click', () => {
   localStorage.removeItem(HISTORY_KEY);
   renderHistory();
 });
@@ -40,16 +40,16 @@ document.getElementById('wanClearHistory').addEventListener('click', () => {
 /* 搜索执行 */
 async function doSearch() {
   const kw = kwInput.value.trim();
-  if (!kw) { resultBox.innerHTML = '<div class="wan_card" style="text-align:center;color:#999;">请输入关键词</div>'; return; }
+  if (!kw) { resultBox.innerHTML = '<div class="wcr_card" style="text-align:center;color:#999;">请输入关键词</div>'; return; }
   saveHistory(kw);
-  const r = await wanAPI.get('/api/article/search?kw=' + encodeURIComponent(kw));
-  if (r.code !== 0) { resultBox.innerHTML = '<div class="wan_card">' + r.message + '</div>'; return; }
+  const r = await wcrAPI.get('/api/article/search?kw=' + encodeURIComponent(kw));
+  if (r.code !== 0) { resultBox.innerHTML = '<div class="wcr_card">' + r.message + '</div>'; return; }
   const { total, list } = r.data;
   resultBox.innerHTML =
-    `<div class="wan_section" style="font-size:13px;color:#999;">找到 <b style="color:var(--wan-red);">${total}</b> 篇与「${wanEsc(kw)}」相关的文章</div>` +
-    (list.map(wanCardHTML).join('') || '<div class="wan_card" style="text-align:center;color:#999;">没有找到相关文章</div>');
+    `<div class="wcr_section" style="font-size:13px;color:#999;">找到 <b style="color:var(--wcr-red);">${total}</b> 篇与「${wcrEsc(kw)}」相关的文章</div>` +
+    (list.map(wcrCardHTML).join('') || '<div class="wcr_card" style="text-align:center;color:#999;">没有找到相关文章</div>');
 }
-document.getElementById('wanSearchBtn').addEventListener('click', doSearch);
+document.getElementById('wcrSearchBtn').addEventListener('click', doSearch);
 kwInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doSearch(); });
 
 /* URL 带关键词进入（从别页跳转） */

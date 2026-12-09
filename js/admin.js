@@ -10,29 +10,29 @@
   /* 支持 URL 传 token（登录跳转携带），便于保持登录态 */
   const urlToken = new URLSearchParams(location.search).get('token');
   if (urlToken) {
-    localStorage.setItem('wan_token', urlToken);
+    localStorage.setItem('wcr_token', urlToken);
     history.replaceState(null, '', location.pathname);
   }
-  const r = await wanAPI.get('/api/user/profile');
+  const r = await wcrAPI.get('/api/user/profile');
   if (r.code === 401 || r.data == null || r.data.role !== 'admin') {
     location.href = 'admin-login.html';
     return;
   }
-  document.getElementById('wanLogout').textContent = r.data.nickname + ' · 退出';
+  document.getElementById('wcrLogout').textContent = r.data.nickname + ' · 退出';
 })();
 
-document.getElementById('wanLogout')?.addEventListener('click', (e) => {
+document.getElementById('wcrLogout')?.addEventListener('click', (e) => {
   e.preventDefault();
-  wanAuth.logout();
+  wcrAuth.logout();
   location.href = 'admin-login.html';
 });
 
 /* 分页渲染公共函数 */
-function wanRenderPager(el, total, page, size, onGo) {
+function wcrRenderPager(el, total, page, size, onGo) {
   const pages = Math.ceil(total / size);
   let html = `<button ${page === 1 ? 'disabled' : ''} data-p="${page - 1}">‹</button>`;
   for (let i = 1; i <= pages; i++) {
-    html += `<button class="${i === page ? 'wan_on' : ''}" data-p="${i}">${i}</button>`;
+    html += `<button class="${i === page ? 'wcr_on' : ''}" data-p="${i}">${i}</button>`;
   }
   html += `<button ${page === pages ? 'disabled' : ''} data-p="${page + 1}">›</button>`;
   el.innerHTML = pages > 1 ? html : '';
