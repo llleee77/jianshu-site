@@ -12,6 +12,14 @@ const crypto = require('crypto');
 const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
 
+// 加载 backend/.env 环境变量（LLM 密钥等；该文件不入 Git）
+try {
+  for (const line of require('fs').readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/)) {
+    const mEnv = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
+    if (mEnv && process.env[mEnv[1]] === undefined) process.env[mEnv[1]] = mEnv[2];
+  }
+} catch (e) { /* .env 不存在时忽略 */ }
+
 const app = express();
 const PORT = 3000;
 
