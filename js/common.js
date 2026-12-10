@@ -69,13 +69,19 @@ function wcrTimeAgo(t) {
 /* 渲染文章卡片公共片段 */
 function wcrCardHTML(a) {
   return `<a class="wcr_card wcr_hover_lift" href="detail.html?id=${a.id}">
-    <h3>${wcrEsc(a.title)}</h3>
-    <p>${wcrEsc(a.abstract)}</p>
-    <div class="wcr_card_meta">
-      <span class="wcr_meta_name">${wcrEsc(a.author)}</span>
-      <span><i class="bi bi-eye"></i>${a.views} 阅读</span>
-      <span>${wcrEsc(a.category || '')}</span>
-      <span>${wcrTimeAgo(a.created_at)}</span>
+    <div class="wcr_card_row">
+      <div class="wcr_card_main">
+        <h3>${wcrEsc(a.title)}</h3>
+        <p>${wcrEsc(a.abstract)}</p>
+        <div class="wcr_card_meta">
+          <span class="wcr_meta_name">${wcrEsc(a.author)}</span>
+          <span><i class="bi bi-eye"></i>${a.views} 阅读</span>
+          <span>${wcrEsc(a.category || '')}</span>
+          <span>${wcrTimeAgo(a.created_at)}</span>
+          <span class="wcr_card_x">×</span>
+        </div>
+      </div>
+      <img class="wcr_card_thumb" src="${a.cover}" alt="封面">
     </div>
   </a>`;
 }

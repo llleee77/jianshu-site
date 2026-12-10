@@ -743,3 +743,45 @@ input, textarea, select { font-family: inherit; outline: none; }
   font-style: normal;
   -webkit-font-smoothing: antialiased;
 }
+
+
+/* ---------- 消息页（message.html） ---------- */
+.wcr_msg_entries { display: flex; padding: 18px 10px 14px; background: #fff; }
+.wcr_msg_entry { flex: 1; text-align: center; }
+.wcr_msg_circle { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 8px; }
+.wcr_msg_entry > span { font-size: 12px; color: var(--wcr-text2); }
+.wcr_msg_circle .bi { font-size: 22px; }
+.wcr_letter_head { display: flex; justify-content: space-between; padding: 14px 15px 8px; background: #fff; border-top: 8px solid var(--wcr-bg); }
+.wcr_letter_head b { font-size: 15px; }
+.wcr_letter_head span { color: var(--wcr-red); font-size: 13px; }
+.wcr_letter_item { display: flex; gap: 10px; padding: 12px 15px; background: #fff; border-bottom: 1px solid var(--wcr-line); }
+.wcr_letter_avatar_wrap { position: relative; }
+.wcr_letter_avatar { width: 44px; height: 44px; border-radius: 50%; }
+.wcr_letter_dot { position: absolute; top: -4px; right: -4px; background: #e02020; color: #fff; font-size: 10px; border-radius: 8px; padding: 1px 5px; line-height: 1.2; }
+.wcr_letter_top { display: flex; justify-content: space-between; font-size: 13px; }
+.wcr_letter_name { font-weight: 700; }
+.wcr_letter_badge { font-size: 12px; }
+.wcr_letter_time { color: #bbb; font-size: 11px; }
+.wcr_letter_text { font-size: 13px; color: var(--wcr-text2); margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wcr_bottom_line { text-align: center; color: #bbb; font-size: 12px; padding: 18px 0 10px; background: #fff; }
+
+/* ---------- 下导航红点徽标 ---------- */
+.wcr_badge {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  margin-left: 3px;
+  background: #e02020;
+  color: #fff;
+  font-size: 9px;
+  border-radius: 8px;
+  padding: 1px 5px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* ---------- 卡片封面缩略 + 不感兴趣 ---------- */
+.wcr_card_row { display: flex; gap: 10px; align-items: flex-start; }
+.wcr_card_main { flex: 1; min-width: 0; }
+.wcr_card_thumb { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.wcr_card_x { margin-left: auto; color: #c9c9c9; font-size: 14px; padding: 0 2px; }
