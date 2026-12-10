@@ -21,7 +21,7 @@ jianshu-site/
 │   ├── admin-users.html               # 用户管理
 │   └── admin-login.html               # 后台登录
 ├── css/wanchaoran.css                 # 全局样式（姓名全拼命名）
-├── css/wan-iconfont.css               # 本地 iconfont 字体配套 CSS
+├── css/bootstrap-icons.css               # 本地 iconfont 字体配套 CSS
 ├── js/                                # 公共与各页脚本
 ├── images/                            # 本地 SVG 图片（无外链）
 ├── fonts/                             # 本地 iconfont 字体文件

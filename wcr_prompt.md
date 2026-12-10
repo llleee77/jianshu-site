@@ -23,3 +23,11 @@ agents.md 命名约定同步更新；本文件建立并作为后续提示词的�
 > 我的有按老师这个要求吗（附老师展示的 agents.md 照片：一件事以姓名首字母开头；每个文件头注释含姓名/学号/时间/大模型；wcr_prompt.md 追加记录时间/提示词全文/大模型；backend/wcr_interface.md 追加接口路径/HTTP 方法/请求参数/响应格式/修改时间；backend/wcr_database.md 追加建表修改 SQL 与 INSERT 测试数据并保证完整重建；统一 JSON 响应格式 {"code": 0, "msg": "提示信息", "data": {...}}，code=0 成功非 0 失败；前端约定：服务端返回的数据和错误信息输出到浏览器控制台 console.log/console.error）
 
 **产出与修改**：响应字段 message 全部改为 msg；全部文件头注释补"大模型：GLM（WorkBuddy）"；接口文档迁移为 backend/wcr_interface.md（追加式含修改时间）；新建 backend/wcr_database.md（追加式 SQL+INSERT+完整重建说明）；前端 common.js 增加 console.log/console.error 输出；agents.md 按老师格式重写。
+
+## 2026-12-10 13:32　模型：GLM（WorkBuddy）
+
+**提示词原文**：
+
+> 好多都是显示这样的（附截图：下导航/页头图标显示为方块）能不能按（附简书 APP 真机截图）这个完善一下美化一下
+
+**产出与修改**：定位根因 = 自制 fontTools 字体文件过小（1KB）浏览器拒绝渲染字形 → 更换为本地下载的开源 Bootstrap Icons 字体（woff2/ttf + 配套 CSS，符合指导书"本地 iconfont 字体文件及配套 CSS"要求）；全站图标类名替换；卡片 meta 行图标化（眼睛/评论/赞）；轮播配色改为简书红系；整体样式向真机对齐。
