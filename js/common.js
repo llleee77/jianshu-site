@@ -75,8 +75,7 @@ function wcrCardHTML(a) {
         <p>${wcrEsc(a.abstract)}</p>
         <div class="wcr_card_meta">
           <span class="wcr_meta_name">${wcrEsc(a.author)}</span>
-          <span><i class="bi bi-eye"></i>${a.views} 阅读</span>
-          <span>${wcrEsc(a.category || '')}</span>
+          <span>${a.views} 阅读</span>
           <span>${wcrTimeAgo(a.created_at)}</span>
           <span class="wcr_card_x">×</span>
         </div>
