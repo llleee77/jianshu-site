@@ -98,11 +98,16 @@ function bindChannel() {
 /* ---------- 文章列表渲染 + 分页 ---------- */
 const listBox = document.getElementById('wcrArticleList');
 const pager = document.getElementById('wcrPager');
+let currentSort = '';
+
 async function loadArticles() {
-  const r = await wcrAPI.get(`/api/article/list?page=${currentPage}&size=4${currentCid ? '&cid=' + currentCid : ''}`);
+  const r = await wcrAPI.get(`/api/article/list?page=${currentPage}&size=4${currentCid ? '&cid=' + currentCid : ''}${currentSort ? '&sort=' + currentSort : ''}`);
   if (r.code !== 0) return;
   const { total, list } = r.data;
-  listBox.innerHTML = list.map(wcrCardHTML).join('') || '<div class="wcr_card" style="text-align:center;color:#999;">该分类下暂无文章</div>';
+  const hot = currentSort === 'views';
+  listBox.innerHTML = list.map((a, i) =>
+    wcrCardHTML(a, { rank: hot && currentPage === 1 && i < 3 ? i + 1 : 0, thumb: false })
+  ).join('') || '<div class="wcr_card" style="text-align:center;color:#999;">该分类下暂无文章</div>';
   renderPager(total);
 }
 function renderPager(total) {
@@ -119,6 +124,20 @@ pager.addEventListener('click', (e) => {
   currentPage = Number(e.target.dataset.p);
   loadArticles();
   document.querySelector('.wcr_main').scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ---------- 顶部内容 Tab（推荐/热榜） ---------- */
+const contentTabs = document.getElementById('wcrContentTabs');
+contentTabs.addEventListener('click', (e) => {
+  if (e.target.tagName !== 'A' || !e.target.dataset.sort !== undefined) {
+    if (e.target.tagName !== 'A') return;
+  }
+  if (!e.target.dataset.sort) return;
+  for (const a of contentTabs.querySelectorAll('a[data-sort]')) a.classList.remove('wcr_on');
+  e.target.classList.add('wcr_on');
+  currentSort = e.target.dataset.sort;
+  currentPage = 1;
+  loadArticles();
 });
 
 /* ---------- 滚动监听：返回顶部 ---------- */

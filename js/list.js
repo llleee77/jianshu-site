@@ -50,7 +50,8 @@ async function loadArticles() {
   const r = await wcrAPI.get(`/api/article/list?page=${currentPage}&size=5${currentCid ? '&cid=' + currentCid : ''}`);
   if (r.code !== 0) return;
   const { total, list } = r.data;
-  listBox.innerHTML = list.map(wcrCardHTML).join('') || '<div class="wcr_card" style="text-align:center;color:#999;">暂无文章</div>';
+  document.getElementById('wcrTotalBadge').textContent = '共 ' + total + ' 篇';
+  listBox.innerHTML = list.map((a) => wcrCardHTML(a, { thumb: true })).join('') || '<div class="wcr_card" style="text-align:center;color:#999;">暂无文章</div>';
   applyFilter();
   renderPager(total);
 }

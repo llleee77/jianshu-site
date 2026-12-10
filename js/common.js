@@ -1,8 +1,9 @@
 /* ============================================================
  * 文件：js/common.js 公共脚本
  * 项目：简书移动端网站（三级项目）· 高级网页设计I
- * 作者：万超然  学号：24001011008  时间：2026-12-07　大模型：GLM（WorkBuddy）
- * 功能：fetch 封装、token 管理（登录态保持）、公共工具
+ * 作者：万超然  学号：24001011008  时间：2026-12-10
+ * 大模型：GLM（WorkBuddy）
+ * 功能：fetch 封装、token 管理（登录态保持）、公共工具、卡片模板
  * ============================================================ */
 'use strict';
 
@@ -66,12 +67,24 @@ function wcrTimeAgo(t) {
   return t.slice(0, 10);
 }
 
-/* 渲染文章卡片公共片段 */
-function wcrCardHTML(a) {
+/* 渲染文章卡片公共片段
+ * opts.thumb：是否显示右侧封面缩略图（文章列表页用）
+ * opts.rank  ：热榜序号徽标（1/2/3，首页热榜模式前三级用）
+ */
+function wcrCardHTML(a, opts = {}) {
+  const rankHTML = opts.rank
+    ? `<span class="wcr_rank wcr_rank_${opts.rank}">${opts.rank}</span>`
+    : '';
+  const titleHTML = opts.rank
+    ? `<h3>${rankHTML}${wcrEsc(a.title)}</h3>`
+    : `<h3>${wcrEsc(a.title)}</h3>`;
+  const thumbHTML = opts.thumb
+    ? `<img class="wcr_card_thumb" src="${a.cover}" alt="封面">`
+    : '';
   return `<a class="wcr_card wcr_hover_lift" href="detail.html?id=${a.id}">
     <div class="wcr_card_row">
       <div class="wcr_card_main">
-        <h3>${wcrEsc(a.title)}</h3>
+        ${titleHTML}
         <p>${wcrEsc(a.abstract)}</p>
         <div class="wcr_card_meta">
           <span class="wcr_meta_name">${wcrEsc(a.author)}</span>
@@ -80,7 +93,7 @@ function wcrCardHTML(a) {
           <span class="wcr_card_x">×</span>
         </div>
       </div>
-      <img class="wcr_card_thumb" src="${a.cover}" alt="封面">
+      ${thumbHTML}
     </div>
   </a>`;
 }

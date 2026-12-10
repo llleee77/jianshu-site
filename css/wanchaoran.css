@@ -794,3 +794,33 @@ input, textarea, select { font-family: inherit; outline: none; }
 .wcr_card_main { flex: 1; min-width: 0; }
 .wcr_card_thumb { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
 .wcr_card_x { float: right; color: #c9c9c9; font-size: 14px; padding: 0 2px; line-height: 18px; }
+
+
+/* ---------- 热榜序号徽标（首页热榜模式） ---------- */
+.wcr_rank {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  text-align: center;
+  line-height: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  margin-right: 8px;
+  vertical-align: 2px;
+}
+.wcr_rank_1 { background: #ea6f5a; }
+.wcr_rank_2 { background: #f0926e; }
+.wcr_rank_3 { background: #f0b06b; }
+
+/* ---------- 列表页标题栏 ---------- */
+.wcr_list_titlebar {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 15px 0;
+  background: #fff;
+}
+.wcr_list_titlebar b { font-size: 17px; }
+.wcr_list_titlebar span { font-size: 12px; color: var(--wcr-text3); }
