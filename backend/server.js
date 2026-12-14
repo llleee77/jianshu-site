@@ -107,9 +107,9 @@ if (seedCheck.c === 0) {
     }
   }
   const banners = [
-    { image: 'images/banner-01.svg', link: 'detail.html?id=6', sort: 1 },
-    { image: 'images/banner-02.svg', link: 'detail.html?id=12', sort: 2 },
-    { image: 'images/banner-03.svg', link: 'list.html', sort: 3 }
+    { image: 'images/banner-01.svg', link: 'detail.html?id=12', sort: 1 },
+    { image: 'images/banner-02.svg', link: 'detail.html?id=1', sort: 2 },
+    { image: 'images/banner-03.svg', link: 'detail.html?id=8', sort: 3 }
   ];
   for (const b of banners) {
     db.prepare('INSERT INTO wcr_banner (image, link, sort) VALUES (?, ?, ?)').run(b.image, b.link, b.sort);
