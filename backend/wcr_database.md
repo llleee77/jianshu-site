@@ -54,11 +54,11 @@ CREATE TABLE IF NOT EXISTS wcr_captcha (
 INSERT INTO wcr_category (name, sort) VALUES ('技术', 1), ('生活', 2), ('随笔', 3), ('阅读', 4);
 INSERT INTO wcr_user (username, password_hash, salt, nickname, role) VALUES
   ('admin', '<SHA256(s1+admin123)>', 's1', '管理员', 'admin'),
-  ('wanxiaoran', '<SHA256(s2+123456)>', 's2', '万小然', 'user');
+  ('wanxiaoran', '<SHA256(s2+123456)>', 's2', '超然台', 'user');
 INSERT INTO wcr_article (title, abstract, content, cover, category_id, author, views) VALUES
   ('探索勾股数组', '在经历完整的勾股定理建构历程后…', '（完整正文由 server.js 种子写入）', 'images/cover-01.svg', 1, '昊哲', 3700),
   ('视功能训练有用吗？我家孩子的训练记录', '先说一下背景…', '…', 'images/cover-02.svg', 2, '伽视达眼健康守卫', 17),
-  ('CSS Grid 布局完全入门', 'Grid 是 CSS 中最强大的布局系统。', '…', 'images/cover-03.svg', 1, '万小然', 214),
+  ('CSS Grid 布局完全入门', 'Grid 是 CSS 中最强大的布局系统。', '…', 'images/cover-03.svg', 1, '超然台', 214),
   ('夜航船上的读书人', '深夜的图书馆总有一种特别的安静。', '…', 'images/cover-04.svg', 3, '江城子', 89),
   ('马尔克斯《百年孤独》：孤独是宿命还是馈赠', '重读《百年孤独》。', '…', 'images/cover-05.svg', 4, '林间风', 156),
   ('用 Canvas 做一个粒子背景', 'requestAnimationFrame 驱动的粒子系统。', '…', 'images/cover-06.svg', 1, '阿乐', 342);

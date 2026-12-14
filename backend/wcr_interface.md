@@ -66,7 +66,7 @@
 - **修改时间**：2026-12-07
 
 - **方法/路径**：`POST /api/user/register`
-- **请求体**：`{ "username": "wanxiaoran", "password": "abc123", "nickname": "万小然", "cid": "…", "code": "3d5f" }`
+- **请求体**：`{ "username": "wanxiaoran", "password": "abc123", "nickname": "超然台", "cid": "…", "code": "3d5f" }`
 - **失败示例**：`{ "code": 1, "msg": "用户名已存在", "data": null }`
 
 ## 9. 登录
