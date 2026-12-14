@@ -2,6 +2,7 @@
 
 > 规则：每次创建或修改接口后，在本文件**追加**：接口路径、HTTP 方法、请求参数（含示例）、响应格式（含 JSON 示例）、修改时间。
 > 基地址：`http://localhost:3000`　统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`　code=0 成功，非 0 失败
+> **接口总数：24 个**（GET 13 / POST 6 / PUT 2 / DELETE 3）
 > 管理接口需请求头 `Authorization: Bearer <token>`，未登录返回 `{ "code": 401, "msg": "未登录" }`
 
 ## 1. 文章分页列表
@@ -133,3 +134,27 @@
 GET /api/admin/stat/overview   （无 Authorization 头）
 → { "code": 401, "msg": "未登录", "data": null }
 ```
+
+## 22. 轮播图列表
+
+- **修改时间**：2026-12-14
+- **方法/路径**：`GET /api/banner`
+- **参数**：无
+- **响应示例**：`{ "code": 0, "msg": "ok", "data": [ { "id": 1, "image": "images/banner-01.svg", "link": "detail.html?id=12" }, … ] }`
+- **说明**：首页轮播图由本接口渲染，link 指向对应文章详情页
+
+## 23. 简信列表
+
+- **修改时间**：2026-12-14
+- **方法/路径**：`GET /api/message/list`
+- **参数**：无
+- **响应示例**：`{ "code": 0, "msg": "ok", "data": [ { "id": 1, "from_user": "简宝玉", "badge": "🐱", "content": "Hello！…", "created_at": "2026-12-04 10:33:00", "unread": 1 }, … ] }`
+- **说明**：消息页简信列表数据源
+
+## 24. 未读消息数
+
+- **修改时间**：2026-12-14
+- **方法/路径**：`GET /api/message/unread`
+- **参数**：无
+- **响应示例**：`{ "code": 0, "msg": "ok", "data": { "unread": 2 } }`
+- **说明**：全站底部导航"消息"红点徽标的未读数（SUM(unread) 实时计算）
