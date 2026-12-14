@@ -56,6 +56,13 @@ function wcrEsc(str) {
   }[c]));
 }
 
+/* 数字格式化（真机风格：3700 -> 3.7k） */
+function wcrFormatNum(n) {
+  if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + 'w';
+  if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+  return String(n);
+}
+
 /* 时间格式化（相对） */
 function wcrTimeAgo(t) {
   if (!t) return '';
@@ -87,9 +94,11 @@ function wcrCardHTML(a, opts = {}) {
         ${titleHTML}
         <p>${wcrEsc(a.abstract)}</p>
         <div class="wcr_card_meta">
+          <span class="wcr_meta_diamond"><i class="bi bi-gem"></i>${a.diamonds ? a.diamonds.toFixed(1) : '0.0'}</span>
           <span class="wcr_meta_name">${wcrEsc(a.author)}</span>
-          <span>${a.views} 阅读</span>
-          <span>${wcrTimeAgo(a.created_at)}</span>
+          <span>${wcrFormatNum(a.views)} 阅读</span>
+          <span>${a.comments_count || 0} 评论</span>
+          <span>${a.likes || 0} 赞</span>
           <span class="wcr_card_x">×</span>
         </div>
       </div>

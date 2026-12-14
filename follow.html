@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：follow.html 关注页（前台第 11 页）
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-14
+  大模型：GLM（WorkBuddy）
+  功能：仿简书 APP 关注页——未关注状态空态展示
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简书 - 关注</title>
+  <link rel="stylesheet" href="css/wanchaoran.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.css">
+</head>
+<body>
+  <div class="wan_page">
+    <header class="wan_header">
+      <a class="wan_header_btn" href="profile.html" style="position:relative;">
+        <i class="bi bi-person-plus"></i>
+        <span class="wcr_badge" style="top:-2px;right:-4px;">1</span>
+      </a>
+      <b style="flex:1;text-align:center;font-size:16px;">关注</b>
+      <a class="wan_header_btn" href="search.html"><i class="bi bi-search"></i></a>
+    </header>
+    <main class="wan_main wan_main_plain">
+      <nav class="wcr_follow_tabs">
+        <a href="#">动态 <i class="bi bi-caret-down-fill" style="font-size:10px;"></i></a>
+        <a href="premium.html">小岛</a>
+        <a href="premium.html">专题</a>
+        <a href="premium.html">优选</a>
+        <a class="wcr_on" href="#">文集</a>
+      </nav>
+      <div class="wcr_follow_empty">
+        <div class="wcr_follow_illus">
+          <i class="bi bi-compass" style="font-size:64px;color:#c9c9c9;"></i>
+          <i class="bi bi-record-fill" style="position:absolute;font-size:10px;color:#ea6f5a;top:8px;right:70px;"></i>
+        </div>
+        <p>还没有关注任何作者</p>
+        <a class="wcr_follow_link" href="list.html">去发现更多有趣的作者和话题 »</a>
+      </div>
+    </main>
+    <footer class="wan_footer">
+      <p>© 2026 24001011008 万超然 · 高级网页设计I 三级项目</p>
+    </footer>
+    <nav class="wcr_tabbar">
+      <a href="index.html"><i class="bi bi-house-door"></i><span>首页</span></a>
+      <a href="follow.html" class="wcr_on"><i class="bi bi-bookmark"></i><span>关注</span></a>
+      <a href="premium.html"><i class="bi bi-gem"></i><span>优选</span></a>
+      <a href="message.html"><i class="bi bi-chat-square-dots"></i><span class="wcr_badge">1</span><span>消息</span></a>
+      <a href="profile.html"><i class="bi bi-person"></i><span>我的</span></a>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+</body>
+</html>

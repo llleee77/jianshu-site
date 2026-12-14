@@ -51,6 +51,8 @@ CREATE TABLE IF NOT EXISTS wcr_article (
   category_id INTEGER,
   author TEXT,
   views INTEGER DEFAULT 0,
+  likes INTEGER DEFAULT 0,
+  diamonds REAL DEFAULT 0,
   created_at TEXT DEFAULT (datetime('now','localtime'))
 );
 CREATE TABLE IF NOT EXISTS wcr_comment (
@@ -67,7 +69,31 @@ CREATE TABLE IF NOT EXISTS wcr_captcha (
 );
 `);
 
-/* ---------------- 种子数据（表为空时插入测试数据） ---------------- */
+/* ---------------- 种子数据（真实简书风格内容，见 wcr-seed.js） ---------------- */
+const seedData = require('./wcr-seed');
+const seedCheck = db.prepare('SELECT COUNT(*) AS c FROM wcr_category').get();
+if (seedCheck.c === 0) {
+  for (const c of seedData.categories) {
+    db.prepare('INSERT INTO wcr_category (name, sort) VALUES (?, ?)').run(c.name, c.sort);
+  }
+  for (const u of seedData.users) {
+    db.prepare('INSERT INTO wcr_user (username, password_hash, salt, nickname, role) VALUES (?, ?, ?, ?, ?)')
+      .run(u.username, sha256(u.password, u.salt), u.salt, u.nickname, u.role);
+  }
+  for (const a of seedData.articles) {
+    db.prepare(`INSERT INTO wcr_article (title, abstract, content, cover, category_id, author, views, likes, diamonds, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .run(a.title, a.abstract, a.content, a.cover, a.categoryId, a.author, a.views, a.likes, a.diamonds, a.createdAt);
+  }
+  for (const group of seedData.comments) {
+    const art = db.prepare('SELECT id FROM wcr_article WHERE title = ?').get(group.articleTitle);
+    if (!art) continue;
+    for (const cm of group.list) {
+      db.prepare('INSERT INTO wcr_comment (article_id, user_name, content) VALUES (?, ?, ?)').run(art.id, cm.user, cm.content);
+    }
+  }
+}
+
 const seed = db.prepare('SELECT COUNT(*) AS c FROM wcr_category').get();
 if (seed.c === 0) {
   db.exec(`
@@ -129,10 +155,13 @@ app.get('/api/article/list', (req, res) => {
   const page = Math.max(1, Number(req.query.page) || 1);
   const size = Math.min(20, Number(req.query.size) || 5);
   const cid = Number(req.query.cid) || 0;
-  const sort = req.query.sort === 'views' ? 'a.views DESC, a.id DESC' : 'a.created_at DESC, a.id DESC';
+  let sort = 'a.created_at DESC, a.id DESC';
+  if (req.query.sort === 'views') sort = 'a.views DESC, a.id DESC';
+  else if (req.query.sort === 'likes') sort = 'a.likes DESC, a.id DESC';
   const where = cid ? 'WHERE a.category_id = ' + cid : '';
   const total = db.prepare('SELECT COUNT(*) AS c FROM wcr_article a ' + where).get().c;
-  const list = db.prepare(`SELECT a.id, a.title, a.abstract, a.cover, a.author, a.views, a.created_at, c.name AS category
+  const list = db.prepare(`SELECT a.id, a.title, a.abstract, a.cover, a.author, a.views, a.likes, a.diamonds, a.created_at, c.name AS category,
+    (SELECT COUNT(*) FROM wcr_comment cm WHERE cm.article_id = a.id) AS comments_count
     FROM wcr_article a LEFT JOIN wcr_category c ON a.category_id = c.id ${where}
     ORDER BY ${sort} LIMIT ? OFFSET ?`).all(size, (page - 1) * size);
   OK(res, { total, page, size, list });
@@ -140,8 +169,9 @@ app.get('/api/article/list', (req, res) => {
 // 2. 文章详情（URL 传参 id，浏览量 +1）
 app.get('/api/article/detail', (req, res) => {
   const id = Number(req.query.id);
-  const art = db.prepare(`SELECT a.*, c.name AS category FROM wcr_article a
-    LEFT JOIN wcr_category c ON a.category_id = c.id WHERE a.id = ?`).get(id);
+  const art = db.prepare(`SELECT a.*, c.name AS category,
+    (SELECT COUNT(*) FROM wcr_comment cm WHERE cm.article_id = a.id) AS comments_count
+    FROM wcr_article a LEFT JOIN wcr_category c ON a.category_id = c.id WHERE a.id = ?`).get(id);
   if (!art) return ERR(res, 404, '文章不存在');
   db.prepare('UPDATE wcr_article SET views = views + 1 WHERE id = ?').run(id);
   const comments = db.prepare('SELECT id, user_name, content, created_at FROM wcr_comment WHERE article_id = ? ORDER BY id DESC').all(id);

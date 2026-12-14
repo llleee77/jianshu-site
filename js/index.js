@@ -77,6 +77,7 @@ async function loadCategories() {
   const r = await wcrAPI.get('/api/category/list');
   if (r.code !== 0) return;
   for (const c of r.data) {
+    if (c.name === '读书') continue; // 真机频道已固定展示"读书"，避免重复
     const s = document.createElement('span');
     s.textContent = c.name;
     s.dataset.cid = c.id;
@@ -86,10 +87,12 @@ async function loadCategories() {
 }
 function bindChannel() {
   channel.addEventListener('click', (e) => {
-    if (e.target.tagName !== 'SPAN') return;
-    for (const s of channel.children) s.classList.remove('wcr_on');
-    e.target.classList.add('wcr_on');
-    currentCid = Number(e.target.dataset.cid) || 0;
+    const t = e.target.closest('span[data-cid]');
+    if (!t) return;
+    for (const s of channel.querySelectorAll('span[data-cid]')) s.classList.remove('wcr_on');
+    t.classList.add('wcr_on');
+    currentCid = Number(t.dataset.cid) || 0;
+    currentSort = t.dataset.sort || '';
     currentPage = 1;
     loadArticles();
   });

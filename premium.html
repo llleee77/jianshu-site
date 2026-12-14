@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  页面：premium.html 优选页（前台第 12 页）
+  项目：简书移动端网站（三级项目）· 高级网页设计I
+  作者：万超然  学号：24001011008  时间：2026-12-14
+  大模型：GLM（WorkBuddy）
+  功能：仿简书 APP 优选页——专题导航、重磅推荐、优选榜单（数据来自接口）
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简书 - 优选</title>
+  <link rel="stylesheet" href="css/wanchaoran.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.css">
+</head>
+<body>
+  <div class="wan_page">
+    <header class="wan_header">
+      <b style="flex:1;text-align:center;font-size:16px;">优选</b>
+      <a class="wan_header_btn" href="search.html"><i class="bi bi-search"></i></a>
+    </header>
+    <main class="wan_main wan_main_plain">
+      <nav class="wcr_follow_tabs">
+        <a href="#">小说</a>
+        <a href="#">故事</a>
+        <a href="#">知识</a>
+        <a href="#">文化</a>
+        <a class="wcr_on" href="#">生活</a>
+        <span class="wcr_channel_filter" style="margin-left:auto;padding-right:12px;"><i class="bi bi-sliders"></i></span>
+      </nav>
+      <!-- 重磅推荐（数据来自列表接口） -->
+      <div class="wcr_premium_section">
+        <h3>重磅推荐</h3>
+        <div id="wcrHotList"></div>
+      </div>
+      <!-- 热门榜单 -->
+      <div class="wcr_premium_section">
+        <h3><i class="bi bi-bar-chart-line" style="color:#ea6f5a;"></i> 优选榜</h3>
+        <div id="wcrRankList"></div>
+      </div>
+    </main>
+    <footer class="wan_footer">
+      <p>© 2026 24001011008 万超然 · 高级网页设计I 三级项目</p>
+    </footer>
+    <nav class="wcr_tabbar">
+      <a href="index.html"><i class="bi bi-house-door"></i><span>首页</span></a>
+      <a href="follow.html"><i class="bi bi-bookmark"></i><span>关注</span></a>
+      <a href="premium.html" class="wcr_on"><i class="bi bi-gem"></i><span>优选</span></a>
+      <a href="message.html"><i class="bi bi-chat-square-dots"></i><span class="wcr_badge">1</span><span>消息</span></a>
+      <a href="profile.html"><i class="bi bi-person"></i><span>我的</span></a>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/premium.js"></script>
+</body>
+</html>
