@@ -5,28 +5,50 @@
  * ============================================================ */
 'use strict';
 
-/* ---------- 轮播图（自动播放 + 指示点切换） ---------- */
+/* ---------- 轮播图（接口渲染 + 自动播放 + 指示点切换） ---------- */
 const banner = document.getElementById('wcrBannerList');
-const dots = document.getElementById('wcrBannerDots').children;
+const dotsBox = document.getElementById('wcrBannerDots');
 let cur = 0;
-const total = banner.children.length;
+let bannerTotal = 0;
+let timer = null;
+
+function startTimer() {
+  clearInterval(timer);
+  timer = setInterval(() => goSlide(cur + 1), 3000);
+}
 function goSlide(n) {
-  cur = (n + total) % total;
+  cur = (n + bannerTotal) % bannerTotal;
   banner.style.transform = `translateX(-${cur * 100}%)`;
-  for (const d of dots) d.classList.remove('wcr_on');
-  dots[cur].classList.add('wcr_on');
+  for (const d of dotsBox.children) d.classList.remove('wcr_on');
+  if (dotsBox.children[cur]) dotsBox.children[cur].classList.add('wcr_on');
 }
-let timer = setInterval(() => goSlide(cur + 1), 3000);
-for (let i = 0; i < dots.length; i++) {
-  dots[i].addEventListener('click', () => { clearInterval(timer); goSlide(i); timer = setInterval(() => goSlide(cur + 1), 3000); });
+
+async function loadBanner() {
+  const r = await wcrAPI.get('/api/banner');
+  if (r.code !== 0 || !r.data.length) return;
+  banner.innerHTML = r.data.map((b) =>
+    `<a href="${b.link}"><img src="${b.image}" alt="轮播"></a>`
+  ).join('');
+  dotsBox.innerHTML = r.data.map((b, i) =>
+    `<span class="${i === 0 ? 'wcr_on' : ''}" data-i="${i}"></span>`
+  ).join('');
+  bannerTotal = r.data.length;
+  dotsBox.addEventListener('click', (e) => {
+    if (e.target.tagName !== 'SPAN') return;
+    clearInterval(timer);
+    goSlide(Number(e.target.dataset.i));
+    startTimer();
+  });
+  startTimer();
 }
+
 /* 触摸滑动切页 */
 let startX = 0;
 banner.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; clearInterval(timer); });
 banner.addEventListener('touchend', (e) => {
   const dx = e.changedTouches[0].clientX - startX;
   if (Math.abs(dx) > 40) goSlide(cur + (dx < 0 ? 1 : -1));
-  timer = setInterval(() => goSlide(cur + 1), 3000);
+  startTimer();
 });
 
 /* ---------- canvas 粒子背景（动画：canvas + requestAnimationFrame） ---------- */
@@ -152,6 +174,7 @@ backtop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smo
 
 /* ---------- 初始化 ---------- */
 (async function init() {
+  await loadBanner();
   await loadCategories();
   await loadArticles();
 })();

@@ -6,25 +6,23 @@
  * ============================================================ */
 'use strict';
 
-const letters = [
-  {
-    id: 1, name: '简宝玉', badge: '🐱', time: '12-04 10:33', unread: 1,
-    text: 'Hello！ 我是简书的简宝玉，欢迎你的到来，成为万千简书创作者中的一员。写作改变人生，开始你的创作之旅吧！'
-  }
-];
-
-const box = document.getElementById('wcrLetterList');
-box.innerHTML = letters.map((m) => `
-  <div class="wcr_letter_item">
-    <div class="wcr_letter_avatar_wrap">
-      <img class="wcr_letter_avatar" src="images/avatar-04.svg" alt="头像">
-      <span class="wcr_letter_dot">${m.unread}</span>
-    </div>
-    <div class="wcr_letter_body">
-      <div class="wcr_letter_top">
-        <span class="wcr_letter_name">${wcrEsc(m.name)} <span class="wcr_letter_badge">${m.badge}</span></span>
-        <span class="wcr_letter_time">${m.time}</span>
+async function loadLetters() {
+  const r = await wcrAPI.get('/api/message/list');
+  if (r.code !== 0) return;
+  const box = document.getElementById('wcrLetterList');
+  box.innerHTML = r.data.map((m) => `
+    <div class="wcr_letter_item">
+      <div class="wcr_letter_avatar_wrap">
+        <img class="wcr_letter_avatar" src="images/avatar-04.svg" alt="头像">
+        ${m.unread ? `<span class="wcr_letter_dot">${m.unread}</span>` : ''}
       </div>
-      <div class="wcr_letter_text">${wcrEsc(m.text)}</div>
-    </div>
-  </div>`).join('');
+      <div class="wcr_letter_body">
+        <div class="wcr_letter_top">
+          <span class="wcr_letter_name">${wcrEsc(m.from_user)} ${m.badge ? `<span class="wcr_letter_badge">${m.badge}</span>` : ''}</span>
+          <span class="wcr_letter_time">${(m.created_at || '').slice(5, 16)}</span>
+        </div>
+        <div class="wcr_letter_text">${wcrEsc(m.content)}</div>
+      </div>
+    </div>`).join('');
+}
+loadLetters();

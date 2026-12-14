@@ -62,6 +62,20 @@ CREATE TABLE IF NOT EXISTS wcr_comment (
   content TEXT,
   created_at TEXT DEFAULT (datetime('now','localtime'))
 );
+CREATE TABLE IF NOT EXISTS wcr_banner (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  image TEXT NOT NULL,
+  link TEXT DEFAULT '#',
+  sort INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS wcr_message (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  from_user TEXT NOT NULL,
+  badge TEXT DEFAULT '',
+  content TEXT,
+  created_at TEXT DEFAULT (datetime('now','localtime')),
+  unread INTEGER DEFAULT 1
+);
 CREATE TABLE IF NOT EXISTS wcr_captcha (
   cid TEXT PRIMARY KEY,
   code TEXT,
@@ -91,6 +105,22 @@ if (seedCheck.c === 0) {
     for (const cm of group.list) {
       db.prepare('INSERT INTO wcr_comment (article_id, user_name, content) VALUES (?, ?, ?)').run(art.id, cm.user, cm.content);
     }
+  }
+  const banners = [
+    { image: 'images/banner-01.svg', link: 'detail.html?id=6', sort: 1 },
+    { image: 'images/banner-02.svg', link: 'detail.html?id=12', sort: 2 },
+    { image: 'images/banner-03.svg', link: 'list.html', sort: 3 }
+  ];
+  for (const b of banners) {
+    db.prepare('INSERT INTO wcr_banner (image, link, sort) VALUES (?, ?, ?)').run(b.image, b.link, b.sort);
+  }
+  const messages = [
+    { from_user: '简宝玉', badge: '🐱', content: 'Hello！ 我是简书的简宝玉，欢迎你的到来，成为万千简书创作者中的一员。写作改变人生，开始你的创作之旅吧！', created_at: '2026-12-04 10:33:00', unread: 1 },
+    { from_user: '简书大学', badge: '📚', content: '新人写作训练营第 12 期开始报名了，完成打卡可以获得简书钻奖励。', created_at: '2026-12-06 14:20:00', unread: 1 },
+    { from_user: '故事', badge: '', content: '你关注的专题「人间真实故事集」更新了 3 篇新文章，快去看看吧。', created_at: '2026-12-09 09:05:00', unread: 0 }
+  ];
+  for (const m of messages) {
+    db.prepare('INSERT INTO wcr_message (from_user, badge, content, created_at, unread) VALUES (?, ?, ?, ?, ?)').run(m.from_user, m.badge, m.content, m.created_at, m.unread);
   }
 }
 
@@ -150,6 +180,17 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, '..')));
 
 /* ---------------- 前台接口 ---------------- */
+// 0. 轮播图（接口驱动）
+app.get('/api/banner', (req, res) => {
+  OK(res, db.prepare('SELECT id, image, link FROM wcr_banner ORDER BY sort').all());
+});
+// 0.1 消息列表与未读数
+app.get('/api/message/list', (req, res) => {
+  OK(res, db.prepare('SELECT id, from_user, badge, content, created_at, unread FROM wcr_message ORDER BY created_at DESC').all());
+});
+app.get('/api/message/unread', (req, res) => {
+  OK(res, { unread: db.prepare('SELECT IFNULL(SUM(unread), 0) AS n FROM wcr_message').get().n });
+});
 // 1. 文章分页列表
 app.get('/api/article/list', (req, res) => {
   const page = Math.max(1, Number(req.query.page) || 1);

@@ -106,3 +106,16 @@ function wcrCardHTML(a, opts = {}) {
     </div>
   </a>`;
 }
+
+/* 全站未读徽标：从消息接口取未读数，填充所有 .wcr_badge */
+(async function initBadges() {
+  try {
+    const r = await wcrAPI.get('/api/message/unread');
+    if (r.code !== 0) return;
+    const n = r.data.unread;
+    document.querySelectorAll('.wcr_badge').forEach((b) => {
+      if (n > 0) b.textContent = n;
+      else b.style.display = 'none';
+    });
+  } catch (e) { /* 接口失败时保留默认徽标 */ }
+})();
