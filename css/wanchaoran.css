@@ -188,6 +188,10 @@ input, textarea, select { font-family: inherit; outline: none; }
   background: #fff;
   overflow-x: auto;
   flex-shrink: 0;
+  scrollbar-width: none; /* Firefox：滚动条隐藏（真机效果） */
+  -ms-overflow-style: none;
+}
+.wcr_channel::-webkit-scrollbar { display: none; }
 }
 
 .wcr_channel span {
