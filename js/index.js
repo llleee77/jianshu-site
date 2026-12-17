@@ -126,7 +126,7 @@ const pager = document.getElementById('wcrPager');
 let currentSort = '';
 
 async function loadArticles() {
-  const r = await wcrAPI.get(`/api/article/list?page=${currentPage}&size=4${currentCid ? '&cid=' + currentCid : ''}${currentSort ? '&sort=' + currentSort : ''}`);
+  const r = await wcrAPI.get(`/api/article/list?page=${currentPage}&size=6${currentCid ? '&cid=' + currentCid : ''}${currentSort ? '&sort=' + currentSort : ''}`);
   if (r.code !== 0) return;
   const { total, list } = r.data;
   const hot = currentSort === 'views';
@@ -168,7 +168,7 @@ contentTabs.addEventListener('click', (e) => {
 /* ---------- 滚动监听：返回顶部 ---------- */
 const backtop = document.getElementById('wcrBacktop');
 window.addEventListener('scroll', () => {
-  backtop.classList.toggle('wcr_show', window.scrollY > 300);
+  backtop.classList.toggle('wcr_show', window.scrollY > 120);
 });
 backtop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
