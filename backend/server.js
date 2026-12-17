@@ -21,7 +21,7 @@ try {
 } catch (e) { /* .env 不存在时忽略 */ }
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000; // 端口可配置：.env 里加 PORT=xxxx，或环境变量，默认 3000
 
 /* ---------------- 数据库初始化（wcr_ 前缀命名） ---------------- */
 const db = new DatabaseSync(path.join(__dirname, 'wanchaoran.db'));
