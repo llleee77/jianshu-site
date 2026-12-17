@@ -17,7 +17,7 @@
   <div class="wcr_admin_body">
     <header class="wcr_admin_header">
       <b>简书 · 后台管理</b>
-      <a href="#" id="wcrLogout">退出</a>
+      <a href="#" id="wcrLogout" class="wcr_admin_logout">退出</a>
     </header>
     <nav class="wcr_admin_nav">
       <a href="admin.html" class="wcr_on">仪表盘</a>
@@ -31,13 +31,16 @@
       <div class="wcr_stat_card wcr_hover_lift"><b id="stComments">-</b><span>评论总数</span></div>
       <div class="wcr_stat_card wcr_hover_lift"><b id="stViews">-</b><span>总浏览量</span></div>
     </div>
+    <div class="wcr_chart_grid">
     <div class="wcr_chart_card">
       <h4>各分类文章数量（接口真实数据）</h4>
-      <div id="chartCategory" style="height:260px;"></div>
+      <div id="chartCategory" style="height:280px;"></div>
     </div>
     <div class="wcr_chart_card">
       <h4>近 7 天文章发布趋势（接口真实数据）</h4>
-      <div id="chartRecent" style="height:260px;"></div>
+      <div id="chartRecent" style="height:280px;"></div>
+    </div>
+
     </div>
   </div>
   <script src="../js/mock-data.js"></script>

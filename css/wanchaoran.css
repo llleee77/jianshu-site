@@ -554,13 +554,13 @@ input, textarea, select { font-family: inherit; outline: none; }
 .wcr_pager button:disabled { opacity: 0.4; }
 
 /* ---------- 后台管理 ---------- */
-.wcr_admin_body { max-width: 375px; margin: 0 auto; min-height: 100vh; background: var(--wcr-bg); }
+.wcr_admin_body { max-width: 1400px; margin: 0 auto; min-height: 100vh; background: var(--wcr-bg); }
 
 .wcr_admin_header {
   display: flex;
   align-items: center;
-  height: 46px;
-  padding: 0 12px;
+  height: 58px;
+  padding: 0 28px;
   background: #2b3a4a;
   color: #fff;
 }
@@ -571,9 +571,13 @@ input, textarea, select { font-family: inherit; outline: none; }
 
 .wcr_admin_nav {
   display: flex;
+  gap: 6px;
+  padding: 8px 28px;
   background: #fff;
   border-bottom: 1px solid var(--wcr-line);
 }
+.wcr_admin_nav a { padding: 9px 18px; border-radius: 8px; font-size: 14px; transition: all .2s ease; }
+.wcr_admin_nav a:hover { background: #fdeee9; color: var(--wcr-red); }
 
 .wcr_admin_nav a {
   flex: 1;
@@ -588,9 +592,9 @@ input, textarea, select { font-family: inherit; outline: none; }
 
 .wcr_stat_grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 12px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 20px 28px 6px;
 }
 
 .wcr_stat_card {
@@ -606,8 +610,9 @@ input, textarea, select { font-family: inherit; outline: none; }
 .wcr_chart_card {
   background: #fff;
   border-radius: var(--wcr-radius);
-  padding: 12px;
-  margin: 0 12px 12px;
+  padding: 16px 18px;
+  margin: 0 28px 16px;
+  box-shadow: var(--wcr-shadow-sm);
 }
 
 .wcr_chart_card h4 { font-size: 13px; color: var(--wcr-text2); margin-bottom: 8px; }
@@ -1043,3 +1048,11 @@ img { -webkit-user-drag: none; }
 .wcr_rank_diamond { color: var(--wcr-red); font-size: 12px; font-weight: 600; flex-shrink: 0; }
 .wcr_rank_diamond .bi { font-size: 11px; }
 
+
+
+/* ---------- 后台 PC 端补充样式 ---------- */
+.wcr_chart_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.wcr_admin_loginbox { max-width: 420px; margin: 40px auto 0; background: #fff; border-radius: var(--wcr-radius); padding: 26px 28px; box-shadow: var(--wcr-shadow-md); }
+.wcr_admin_logout { margin-left: auto; color: rgba(255,255,255,.85); font-size: 14px; }
+.wcr_admin_logout:hover { color: #fff; }
+.wcr_admin_table_wrap { margin: 16px 28px; background: #fff; border-radius: var(--wcr-radius); overflow: hidden; box-shadow: var(--wcr-shadow-sm); }
