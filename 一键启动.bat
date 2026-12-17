@@ -15,13 +15,13 @@ start /min cmd /c "npm start"
 
 echo [2/2] Opening pages in 3 seconds...
 timeout /t 3 /nobreak >nul
-start "" http://localhost:3000
-start "" http://localhost:3000/admin/admin.html
+start "" http://localhost:8008
+start "" http://localhost:8008/admin/admin.html
 
 echo.
 echo Started!
-echo   Front-end : http://localhost:3000
-echo   Admin     : http://localhost:3000/admin/admin.html
+echo   Front-end : http://localhost:8008
+echo   Admin     : http://localhost:8008/admin/admin.html
 echo   Login     : admin / admin123
 echo.
 echo (Keep the minimized window open. Close it to stop the server.)

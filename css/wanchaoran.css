@@ -1042,3 +1042,16 @@ img { -webkit-user-drag: none; }
 .wcr_rank_meta { font-size: 11px; color: var(--wcr-text3); margin-top: 3px; }
 .wcr_rank_diamond { color: var(--wcr-red); font-size: 12px; font-weight: 600; flex-shrink: 0; }
 .wcr_rank_diamond .bi { font-size: 11px; }
+
+
+/* ---------- 学号后三位展示徽标 ---------- */
+.wcr_id_badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(234, 111, 90, 0.25);
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 1px;
+}

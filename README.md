@@ -9,7 +9,7 @@
 并接入 LLM（DeepSeek 兼容接口）实现 AI 阅读助手功能。
 
 - 在线仓库：https://github.com/llleee77/jianshu-elements
-- 本地访问：启动后打开 http://localhost:3000
+- 本地访问：启动后打开 http://localhost:8008
 - 测试账号：`admin / admin123`（管理员，可进后台）　`wanxiaoran / 123456`（普通用户）
 
 ## 技术架构
@@ -35,7 +35,7 @@ npm install
 npm start
 
 # 3. 浏览器访问
-http://localhost:3000
+http://localhost:8008
 ```
 
 ## 页面清单
