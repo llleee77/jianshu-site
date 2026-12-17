@@ -13,17 +13,28 @@ const wcrAPI = {
     const token = localStorage.getItem('wcr_token');
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
     if (token) headers['Authorization'] = 'Bearer ' + token;
-    const resp = await fetch(url, { ...options, headers });
-    const json = await resp.json();
-    // 前端约定：服务端返回的数据与错误信息输出到浏览器控制台
-    if (json.code === 0) console.log('[wcr-api]', url, json.data);
-    else console.error('[wcr-api]', url, 'code=' + json.code, json.msg);
-    // 统一拦截：未登录时清除本地登录态
-    if (json.code === 401) {
-      localStorage.removeItem('wcr_token');
-      localStorage.removeItem('wcr_user');
+    try {
+      const resp = await fetch(url, { ...options, headers });
+      const json = await resp.json();
+      // 前端约定：服务端返回的数据与错误信息输出到浏览器控制台
+      if (json.code === 0) console.log('[wcr-api]', url, json.data);
+      else console.error('[wcr-api]', url, 'code=' + json.code, json.msg);
+      // 统一拦截：未登录时清除本地登录态
+      if (json.code === 401) {
+        localStorage.removeItem('wcr_token');
+        localStorage.removeItem('wcr_user');
+      }
+      return json;
+    } catch (err) {
+      // 静态发布兜底（指导书路径）：本地后端不可达时（GitHub Pages 等），
+      // 自动切换到内置数据（js/mock-data.js），保证在线链接可完整浏览
+      const mock = (typeof wcrMock !== 'undefined') && wcrMock.route(url, options);
+      if (mock) {
+        console.warn('[wcr-api] 静态发布模式（使用内置数据兜底）:', url);
+        return mock;
+      }
+      return { code: 1, msg: '网络错误：' + err.message, data: null };
     }
-    return json;
   },
   get(url) { return this.request(url); },
   post(url, body) { return this.request(url, { method: 'POST', body: JSON.stringify(body) }); },
